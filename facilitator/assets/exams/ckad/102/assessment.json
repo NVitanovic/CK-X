@@ -1,0 +1,791 @@
+{
+  "questions": [
+    {
+      "id": "1",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "A project needs persistent data.\n&nbsp;&nbsp;• create a file on node `ckad-exam-worker` (the `exam`'s `sk8s-node-0`) at\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDSP00101/data/index.html` &nbsp; with the content &nbsp;`Acct=Finance`\n&nbsp;&nbsp;• create a PersistentVolume `task-pv-volume` using `hostPath`, `1Gi`, at\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDSP00101/data` on the node, access mode `ReadWriteOnce`,\n&nbsp;&nbsp;&nbsp;&nbsp;StorageClass name `exam` (used to bind claims to this volume)\n&nbsp;&nbsp;• create a PersistentVolumeClaim `task-pv-claim` requesting at least\n&nbsp;&nbsp;&nbsp;&nbsp;`100Mi` with access mode `ReadWriteOnce`\n&nbsp;&nbsp;• create a pod with label `app`: `my-storage-app` that uses the claim as a\n&nbsp;&nbsp;&nbsp;&nbsp;volume mounted at `/usr/share/nginx/html`\n\nGetting onto the node (`exam`: ssh `sk8s-node-0`):\n&nbsp;&nbsp;kind on this computer: docker exec `-it` `ckad-exam-worker` sh\n&nbsp;&nbsp;anywhere (Termux too): k debug `node/ckad-exam-worker` `-it` `--image=busybox:1.36`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the node's filesystem is under `/host`)\n&nbsp;&nbsp;The kind cluster from --setup-kind shares this dir on every node:\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDSP00101/data`\n\nSource: Part 1 Q18 + Q20 (same task) / Part 2 Q18 · trainer task q18",
+      "concepts": [
+        "storage",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pv/task-pv-volume exists",
+          "verificationScriptFile": "q1_s1_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "PV capacity = '1Gi'",
+          "verificationScriptFile": "q1_s2_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "PV storageClassName = 'exam'",
+          "verificationScriptFile": "q1_s3_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "PV hostPath = '/opt/KDSP00101/data'",
+          "verificationScriptFile": "q1_s4_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "PV accessModes contains 'ReadWriteOnce'",
+          "verificationScriptFile": "q1_s5_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "pvc/task-pv-claim exists in namespace default",
+          "verificationScriptFile": "q1_s6_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "PVC bound to = 'task-pv-volume'",
+          "verificationScriptFile": "q1_s7_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "PVC phase = 'Bound'",
+          "verificationScriptFile": "q1_s8_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "a Pod with label app=my-storage-app exists in namespace default",
+          "verificationScriptFile": "q1_s9_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "10",
+          "description": "pod has label app=my-storage-app",
+          "verificationScriptFile": "q1_s10_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "11",
+          "description": "pod uses claim",
+          "verificationScriptFile": "q1_s11_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "12",
+          "description": "mountPath",
+          "verificationScriptFile": "q1_s12_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "13",
+          "description": "index.html seen from the pod = Acct=Finance",
+          "verificationScriptFile": "q1_s13_q18.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "A container writes logs in format A; another converts format A to B. Create\na deployment that runs both, so the second converts the first's logs.\n\nDeployment `deployment-xyz` in namespace `default` that:\n&nbsp;&nbsp;• has a primary container `logger-dev`, image `lfccncf/busybox:1`\n&nbsp;&nbsp;&nbsp;&nbsp;(`busybox:1.36` accepted) running\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`while true; do echo 'i luv cncf' &gt;&gt; /tmp/log/input.log; sleep 10; done`\n&nbsp;&nbsp;• has a sidecar container `adapter-zen`, image `lfccncf/fluentd:v0.12`\n&nbsp;&nbsp;&nbsp;&nbsp;(`fluent/fluentd:v1.16-1` accepted)\n&nbsp;&nbsp;• mounts a shared volume at `/tmp/log` on both containers that does NOT\n&nbsp;&nbsp;&nbsp;&nbsp;persist when the pod is deleted\n&nbsp;&nbsp;• `adapter-zen` reads `/tmp/log/input.log` and writes `/tmp/log/output.&#42;` — all\n&nbsp;&nbsp;&nbsp;&nbsp;you need: create the ConfigMap from\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDMC00102/fluentd-configmap.yaml`\n&nbsp;&nbsp;&nbsp;&nbsp;and mount it at `/fluentd/etc` in `adapter-zen`\n\nSource: Part 1 Q19 / Part 2 Q19 · trainer task q19",
+      "concepts": [
+        "multi-container",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "cm/fluentd-config exists in namespace default",
+          "verificationScriptFile": "q2_s1_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "deploy/deployment-xyz exists in namespace default",
+          "verificationScriptFile": "q2_s2_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "logger-dev image contains 'busybox'",
+          "verificationScriptFile": "q2_s3_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "logger-dev command contains '/tmp/log/input.log'",
+          "verificationScriptFile": "q2_s4_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "adapter-zen image contains 'fluentd'",
+          "verificationScriptFile": "q2_s5_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "logger-dev mounts /tmp/log contains '/tmp/log'",
+          "verificationScriptFile": "q2_s6_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "adapter-zen mounts /tmp/log contains '/tmp/log'",
+          "verificationScriptFile": "q2_s7_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "adapter-zen mounts /fluentd/etc contains '/fluentd/etc'",
+          "verificationScriptFile": "q2_s8_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "emptyDir volume is set",
+          "verificationScriptFile": "q2_s9_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "10",
+          "description": "configMap volume contains 'fluentd-config'",
+          "verificationScriptFile": "q2_s10_q19.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "namespace": "staging",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `backend-deployment` in namespace `staging` runs a web app on\nport `8081`. Modify its manifest file\n&nbsp;&nbsp;&nbsp;&nbsp;`~/spicy-pikachu/backend-deployment.yaml`\n&nbsp;&nbsp;&nbsp;&nbsp;(= `/home/candidate/spicy-pikachu/backend-deployment.yaml`)\nadding a readiness probe that checks the endpoint `/healthz` on port `8081`,\nwith `initialDelaySeconds` `8` and `periodSeconds` `5`. Apply the changed file.\n(The PDF only kept the first sentence of this task; the rest is the usual\n&nbsp;wording of this exam question.)\n\nSource: Part 2 Q20 (PDF text truncated — details reconstructed) · trainer task q20",
+      "concepts": [
+        "probes",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/backend-deployment exists in namespace staging",
+          "verificationScriptFile": "q3_s1_q20.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "readinessProbe path = '/healthz'",
+          "verificationScriptFile": "q3_s2_q20.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "readinessProbe port = '8081'",
+          "verificationScriptFile": "q3_s3_q20.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "initialDelaySeconds = '8'",
+          "verificationScriptFile": "q3_s4_q20.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "periodSeconds = '5'",
+          "verificationScriptFile": "q3_s5_q20.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "/home/candidate/spicy-pikachu/backend-deployment.yaml contains 'readinessProbe'",
+          "verificationScriptFile": "q3_s6_q20.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "namespace": "frontend",
+      "machineHostname": "ckad9999",
+      "question": "Update deployment `app-1` in namespace `frontend` to use the existing ServiceAccount `app`.\n\nSource: Part 2 Q21 · trainer task q21",
+      "concepts": [
+        "rbac",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/app-1 exists in namespace frontend",
+          "verificationScriptFile": "q4_s1_q21.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "serviceAccountName = 'app'",
+          "verificationScriptFile": "q4_s2_q21.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "namespace": "gorilla",
+      "machineHostname": "ckad9999",
+      "question": "A pod of deployment `buffalo-deployment` in namespace `gorilla` is logging\nerrors.\n&nbsp;&nbsp;1. look at the logs and identify the error messages, including\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;User `system:serviceaccount:gorilla:default` cannot list resource\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`deployments` ... in the namespace `gorilla`\n&nbsp;&nbsp;2. update `buffalo-deployment` to resolve the errors. Its manifest is at\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`~/prompt/escargot/buffalo-deployment.yaml`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(= `/home/candidate/prompt/escargot/buffalo-deployment.yaml`)\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use one of the existing ServiceAccounts — don't create RBAC objects.\n\nSource: Part 2 Q22 · trainer task q22",
+      "concepts": [
+        "rbac",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/buffalo-deployment exists in namespace gorilla",
+          "verificationScriptFile": "q5_s1_q22.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "serviceAccountName = 'kangaroo'",
+          "verificationScriptFile": "q5_s2_q22.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "can-i list deployments as default = 'yes'",
+          "verificationScriptFile": "q5_s3_q22.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/home/candidate/prompt/escargot/buffalo-deployment.yaml contains 'serviceAccountName: kangaroo'",
+          "verificationScriptFile": "q5_s4_q22.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "namespace": "ckad00017",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. update deployment `ckad00017-deployment` in namespace `ckad00017` to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• run `2` replicas\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• add the label `role=userUI` to its pods\n&nbsp;&nbsp;2. create a `NodePort` service `cherry` in namespace `ckad00017` exposing the\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deployment on TCP port `8888`\n\nSource: Part 2 Q23 · trainer task q23",
+      "concepts": [
+        "services",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/ckad00017-deployment exists in namespace ckad00017",
+          "verificationScriptFile": "q6_s1_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '2'",
+          "verificationScriptFile": "q6_s2_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "template label role = 'userUI'",
+          "verificationScriptFile": "q6_s3_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "svc/cherry exists in namespace ckad00017",
+          "verificationScriptFile": "q6_s4_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "service type = 'NodePort'",
+          "verificationScriptFile": "q6_s5_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "service port = '8888'",
+          "verificationScriptFile": "q6_s6_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "Service cherry selects the Pods of ckad00017-deployment",
+          "verificationScriptFile": "q6_s7_q23.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "namespace": "pod-resources",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod `nginx-resources` in the existing namespace `pod-resources`:\n&nbsp;&nbsp;• single container, image `nginx:stable`\n&nbsp;&nbsp;• resource requests: `300m` CPU and `1Gi` memory\n\nSource: Part 2 Q24 · trainer task q24",
+      "concepts": [
+        "pods",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/nginx-resources exists in namespace pod-resources",
+          "verificationScriptFile": "q7_s1_q24.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'nginx:stable'",
+          "verificationScriptFile": "q7_s2_q24.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "requests.cpu = '300m'",
+          "verificationScriptFile": "q7_s3_q24.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "requests.memory = '1Gi'",
+          "verificationScriptFile": "q7_s4_q24.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "namespace": "ckad00014",
+      "machineHostname": "ckad9999",
+      "question": "Create deployment `expose` in the existing namespace `ckad00014`:\n&nbsp;&nbsp;• `6` replicas, single container, image `lfccncf/nginx:1.13.7` (`nginx:1.13.7` accepted)\n&nbsp;&nbsp;• env variable `NGINX_PORT=8001`, and expose port `8001`\n\nSource: Part 2 Q25 · trainer task q25",
+      "concepts": [
+        "deployments",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/expose exists in namespace ckad00014",
+          "verificationScriptFile": "q8_s1_q25.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '6'",
+          "verificationScriptFile": "q8_s2_q25.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "image contains 'nginx:1.13.7'",
+          "verificationScriptFile": "q8_s3_q25.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "env NGINX_PORT = '8001'",
+          "verificationScriptFile": "q8_s4_q25.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "containerPort = '8001'",
+          "verificationScriptFile": "q8_s5_q25.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "namespace": "cobra",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. fix any API deprecation issues in the manifest\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`~/credible-mite/www.yaml` &nbsp; (= `/home/candidate/credible-mite/www.yaml`)\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so the application can be deployed on this cluster\n&nbsp;&nbsp;2. deploy the application from the updated file in namespace `cobra`\n\nSource: Part 2 Q26 · trainer task q26",
+      "concepts": [
+        "deployments",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/www exists in namespace cobra",
+          "verificationScriptFile": "q9_s1_q26.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '2'",
+          "verificationScriptFile": "q9_s2_q26.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "selector app = 'www'",
+          "verificationScriptFile": "q9_s3_q26.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/home/candidate/credible-mite/www.yaml contains 'apiVersion: apps/v1'",
+          "verificationScriptFile": "q9_s4_q26.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. create secret `app-secret` in namespace `default` with `key3=value1`\n&nbsp;&nbsp;2. create pod `nginx-secret` in namespace `default`, single container,\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;image `nginx:stable`\n&nbsp;&nbsp;3. add env variable `BEST_VARIABLE` consuming the value of secret key `key3`\n\nSource: Part 2 Q27 · trainer task q27",
+      "concepts": [
+        "config",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "secret/app-secret exists in namespace default",
+          "verificationScriptFile": "q10_s1_q27.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "secret key3 = 'value1'",
+          "verificationScriptFile": "q10_s2_q27.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "pod/nginx-secret exists in namespace default",
+          "verificationScriptFile": "q10_s3_q27.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image = 'nginx:stable'",
+          "verificationScriptFile": "q10_s4_q27.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "BEST_VARIABLE secretKeyRef.name = 'app-secret'",
+          "verificationScriptFile": "q10_s5_q27.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "BEST_VARIABLE secretKeyRef.key = 'key3'",
+          "verificationScriptFile": "q10_s6_q27.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "namespace": "ckad00015",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. update the rolling update settings of deployment `web1` in namespace\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ckad00015`: `maxSurge` `2` and `maxUnavailable` `5%`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the PDF text reads `59`, most likely a garbled `5%`)\n&nbsp;&nbsp;2. update `web1` to image tag `1.13.7` for `lfccncf/nginx` (here `nginx:1.13.7`)\n&nbsp;&nbsp;3. roll `web1` back to its previous version\n\nSource: Part 2 Q28 · trainer task q28",
+      "concepts": [
+        "deployments",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/web1 exists in namespace ckad00015",
+          "verificationScriptFile": "q11_s1_q28.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "maxSurge = 2",
+          "verificationScriptFile": "q11_s2_q28.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "maxUnavailable = '5%'",
+          "verificationScriptFile": "q11_s3_q28.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image after rollback contains '1.12'",
+          "verificationScriptFile": "q11_s4_q28.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "revision (update + rollback happened)",
+          "verificationScriptFile": "q11_s5_q28.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "namespace": "quetzal",
+      "machineHostname": "ckad9999",
+      "question": "Modify deployment `broker-deployment` in namespace `quetzal` so its containers\n&nbsp;&nbsp;1. run with user ID `30000`\n&nbsp;&nbsp;2. are forbidden from privilege escalation\nIts manifest: `~/broker-deployment.yaml` (= `/home/candidate/broker-deployment.yaml`)\n\nSource: Part 2 Q29 · trainer task q29",
+      "concepts": [
+        "security",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/broker-deployment exists in namespace quetzal",
+          "verificationScriptFile": "q12_s1_q29.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "runAsUser = 30000 (pod or container level)",
+          "verificationScriptFile": "q12_s2_q29.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "allowPrivilegeEscalation = 'false'",
+          "verificationScriptFile": "q12_s3_q29.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "namespace": "ckad00018",
+      "machineHostname": "ckad9999",
+      "question": "Update pod `ckad00018-newpod` in namespace `ckad00018` to use a NetworkPolicy\nthat allows the pod to send and receive traffic only to and from the pods\n`web` and `db`. Don't create, modify or delete network policies.\n\nSource: Part 2 Q30 · trainer task q30",
+      "concepts": [
+        "networking",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/ckad00018-newpod exists in namespace ckad00018",
+          "verificationScriptFile": "q13_s1_q30.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "label access = 'web-db'",
+          "verificationScriptFile": "q13_s2_q30.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "network policies untouched (count) = '2'",
+          "verificationScriptFile": "q13_s3_q30.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "namespace": "goshawk",
+      "machineHostname": "ckad9999",
+      "question": "You are preparing a canary deployment for a new release.\nService `krill-service` in namespace `goshawk` points to `5` pods created by\ndeployment `current-krill-deployment`.\n&nbsp;&nbsp;1. create an identical deployment `canary-krill-deployment` in the same\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;namespace\n&nbsp;&nbsp;2. adjust the deployments so that\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• at most `10` pods run in namespace `goshawk`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• `40%` of `krill-service`'s traffic goes to the canary pods\n\nSource: Part 2 Q31 · trainer task q31",
+      "concepts": [
+        "deployments",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/current-krill-deployment exists in namespace goshawk",
+          "verificationScriptFile": "q14_s1_q31.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "deploy/canary-krill-deployment exists in namespace goshawk",
+          "verificationScriptFile": "q14_s2_q31.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "total replicas (<= 10)",
+          "verificationScriptFile": "q14_s3_q31.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "canary share 40% ( of)",
+          "verificationScriptFile": "q14_s4_q31.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "canary Pods carry the label the Service selects",
+          "verificationScriptFile": "q14_s5_q31.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "namespace": "crayfish",
+      "machineHostname": "ckad9999",
+      "question": "The pod of deployment `nosql` in namespace `crayfish` fails to start because\nits container runs out of resources. Update the deployment so the container\n&nbsp;&nbsp;1. requests `160M` of memory &nbsp; (`160Mi` accepted)\n&nbsp;&nbsp;2. limits memory to half the maximum memory constraint set for the\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`crayfish` namespace\n\nSource: Part 2 Q32 · trainer task q32",
+      "concepts": [
+        "config",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/nosql exists in namespace crayfish",
+          "verificationScriptFile": "q15_s1_q32.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "requests.memory = 160M/160Mi",
+          "verificationScriptFile": "q15_s2_q32.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "limits.memory = 512Mi (half of the 1Gi max)",
+          "verificationScriptFile": "q15_s3_q32.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "A Dockerfile is prepared at `~/human-stork/build/Dockerfile`\n(= `/home/candidate/human-stork/build/Dockerfile`)\n&nbsp;&nbsp;1. build a container image named `macque` with tag `3.0` using any tool\n&nbsp;&nbsp;2. export the built image in OCI format to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`~/human-stork/macque-3.0.tar` &nbsp;(= `/home/candidate/human-stork/macque-3.0.tar`)\nContainer tool on this machine: docker\n(Termux has no `docker/podman` — do this task on your computer and copy the\n&nbsp;tar to the path above, or skip it.)\n\nSource: Part 2 Q33 · trainer task q33",
+      "concepts": [
+        "containers",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "the image archive exists",
+          "verificationScriptFile": "q16_s1_q33.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "archive exists",
+          "verificationScriptFile": "q16_s2_q33.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "the file is a valid tar archive",
+          "verificationScriptFile": "q16_s3_q33.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "OCI layout (index.json)",
+          "verificationScriptFile": "q16_s4_q33.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "image reference macque:3.0 found",
+          "verificationScriptFile": "q16_s5_q33.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1762 @@
+{
+  "questions": [
+    {
+      "id": "1",
+      "namespace": "p-pod-run",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod named `nginx` with image `nginx:1.25` in namespace `p-pod-run`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_run",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/nginx exists in namespace p-pod-run",
+          "verificationScriptFile": "q1_s1_p_pod_run.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'nginx:1.25'",
+          "verificationScriptFile": "q1_s2_p_pod_run.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "namespace": "p-pod-labels",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod `web` in namespace `p-pod-labels`:\n&nbsp;&nbsp;- image: `nginx:alpine`\n&nbsp;&nbsp;- labels: `app=web`, `tier=frontend`\n&nbsp;&nbsp;- container port: `80`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_labels",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/web exists in namespace p-pod-labels",
+          "verificationScriptFile": "q2_s1_p_pod_labels.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'nginx:alpine'",
+          "verificationScriptFile": "q2_s2_p_pod_labels.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "label app = 'web'",
+          "verificationScriptFile": "q2_s3_p_pod_labels.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "label tier = 'frontend'",
+          "verificationScriptFile": "q2_s4_p_pod_labels.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "containerPort = '80'",
+          "verificationScriptFile": "q2_s5_p_pod_labels.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "namespace": "p-pod-cmd",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod `busy` (image `busybox:1.36`) in namespace `p-pod-cmd` that runs: `sleep 3600`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_cmd",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/busy exists in namespace p-pod-cmd",
+          "verificationScriptFile": "q3_s1_p_pod_cmd.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'busybox:1.36'",
+          "verificationScriptFile": "q3_s2_p_pod_cmd.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "command/args contains 'sleep 3600'",
+          "verificationScriptFile": "q3_s3_p_pod_cmd.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "namespace": "p-pod-env",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod `envpod` (image `busybox:1.36`) in namespace `p-pod-env` that runs `sleep 3600`\nwith environment variables `APP_ENV=prod` and `LOG_LEVEL=debug`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_env",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/envpod exists in namespace p-pod-env",
+          "verificationScriptFile": "q4_s1_p_pod_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "env APP_ENV = 'prod'",
+          "verificationScriptFile": "q4_s2_p_pod_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "env LOG_LEVEL = 'debug'",
+          "verificationScriptFile": "q4_s3_p_pod_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "command/args contains 'sleep 3600'",
+          "verificationScriptFile": "q4_s4_p_pod_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "namespace": "p-pod-never",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod `oneshot` (image `busybox:1.36`) in namespace `p-pod-never` that runs `echo done` and is never restarted.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_never",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/oneshot exists in namespace p-pod-never",
+          "verificationScriptFile": "q5_s1_p_pod_never.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "restartPolicy = 'Never'",
+          "verificationScriptFile": "q5_s2_p_pod_never.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "command/args contains 'echo done'",
+          "verificationScriptFile": "q5_s3_p_pod_never.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "namespace": "p-pod-res",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod `limited` (image `nginx:1.25`) in namespace `p-pod-res` with:\n&nbsp;&nbsp;- requests: `cpu=100m`, `memory=64Mi`\n&nbsp;&nbsp;- limits: &nbsp; `cpu=200m, memory=128Mi`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_res",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/limited exists in namespace p-pod-res",
+          "verificationScriptFile": "q6_s1_p_pod_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "requests.cpu = '100m'",
+          "verificationScriptFile": "q6_s2_p_pod_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "requests.memory = '64Mi'",
+          "verificationScriptFile": "q6_s3_p_pod_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "limits.cpu = '200m'",
+          "verificationScriptFile": "q6_s4_p_pod_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "limits.memory = '128Mi'",
+          "verificationScriptFile": "q6_s5_p_pod_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "namespace": "p-pod-label-edit",
+      "machineHostname": "ckad9999",
+      "question": "Pod `labeled` exists in namespace `p-pod-label-edit` with labels `app=shop`, `tier=back`, `temp=yes`.\n&nbsp;&nbsp;- add label `env=prod`\n&nbsp;&nbsp;- change label `tier` to `frontend`\n&nbsp;&nbsp;- remove label `temp`\n&nbsp;&nbsp;- add annotation `owner=team-a`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_label_edit",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/labeled exists in namespace p-pod-label-edit",
+          "verificationScriptFile": "q7_s1_p_pod_label_edit.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "label env = 'prod'",
+          "verificationScriptFile": "q7_s2_p_pod_label_edit.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "label tier = 'frontend'",
+          "verificationScriptFile": "q7_s3_p_pod_label_edit.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "label temp (removed) is empty",
+          "verificationScriptFile": "q7_s4_p_pod_label_edit.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "label app (untouched) = 'shop'",
+          "verificationScriptFile": "q7_s5_p_pod_label_edit.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "annotation owner = 'team-a'",
+          "verificationScriptFile": "q7_s6_p_pod_label_edit.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "namespace": "p-pod-image-fix",
+      "machineHostname": "ckad9999",
+      "question": "Pod `fixme` in namespace `p-pod-image-fix` has a broken image. Change it to `nginx:1.25` WITHOUT deleting the pod.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_image_fix",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/fixme exists in namespace p-pod-image-fix",
+          "verificationScriptFile": "q8_s1_p_pod_image_fix.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'nginx:1.25'",
+          "verificationScriptFile": "q8_s2_p_pod_image_fix.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "pod fixme was changed in place, not recreated (same UID)",
+          "verificationScriptFile": "q8_s3_p_pod_image_fix.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "namespace": "p-pod-delete",
+      "machineHostname": "ckad9999",
+      "question": "Delete pod `victim` in namespace `p-pod-delete` immediately — don't wait for the `30s` grace period.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_delete",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/victim is gone",
+          "verificationScriptFile": "q9_s1_p_pod_delete.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Write the IP address of pod `probe` (namespace `p-pod-query-ip`) — and nothing else — to `/opt/answers/p-pod-query-ip/pod-ip.txt`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_query_ip",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/probe has an IP",
+          "verificationScriptFile": "q10_s1_p_pod_query_ip.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/pod-ip.txt",
+          "verificationScriptFile": "q10_s2_p_pod_query_ip.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Save the logs of pod `talker` (namespace `p-pod-logs`) to `/opt/answers/p-pod-logs/talker.log`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_logs",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "talker.log exists",
+          "verificationScriptFile": "q11_s1_p_pod_logs.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/talker.log",
+          "verificationScriptFile": "q11_s2_p_pod_logs.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "namespace": "p-pod-cm-vol",
+      "machineHostname": "ckad9999",
+      "question": "ConfigMap `web-content` exists in namespace `p-pod-cm-vol`.\nCreate pod `cm-pod` (image `nginx:1.25`) that mounts this ConfigMap as a volume\nat `/usr/share/nginx/html`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_cm_vol",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/cm-pod exists in namespace p-pod-cm-vol",
+          "verificationScriptFile": "q12_s1_p_pod_cm_vol.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "volumes[].configMap.name contains 'web-content'",
+          "verificationScriptFile": "q12_s2_p_pod_cm_vol.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "volumeMounts[].mountPath contains '/usr/share/nginx/html'",
+          "verificationScriptFile": "q12_s3_p_pod_cm_vol.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "namespace": "p-pod-multi",
+      "machineHostname": "ckad9999",
+      "question": "Create pod `sidecar-pod` in namespace `p-pod-multi` with two containers:\n&nbsp;&nbsp;- `main` &nbsp; image `nginx:1.25`\n&nbsp;&nbsp;- `helper` image `busybox:1.36` running `sleep 3600`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_multi",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/sidecar-pod exists in namespace p-pod-multi",
+          "verificationScriptFile": "q13_s1_p_pod_multi.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "container count = '2'",
+          "verificationScriptFile": "q13_s2_p_pod_multi.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "main image = 'nginx:1.25'",
+          "verificationScriptFile": "q13_s3_p_pod_multi.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "helper image = 'busybox:1.36'",
+          "verificationScriptFile": "q13_s4_p_pod_multi.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "helper command contains 'sleep 3600'",
+          "verificationScriptFile": "q13_s5_p_pod_multi.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "namespace": "p-pod-secctx",
+      "machineHostname": "ckad9999",
+      "question": "Create pod `secure` (image `busybox:1.36`, command `sleep 3600`) in namespace `p-pod-secctx` that:\n&nbsp;&nbsp;- runs as user ID `1000`\n&nbsp;&nbsp;- its container sets `allowPrivilegeEscalation`: `false`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_secctx",
+      "concepts": [
+        "pods",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/secure exists in namespace p-pod-secctx",
+          "verificationScriptFile": "q14_s1_p_pod_secctx.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "runAsUser = 1000 (pod or container level)",
+          "verificationScriptFile": "q14_s2_p_pod_secctx.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "allowPrivilegeEscalation = 'false'",
+          "verificationScriptFile": "q14_s3_p_pod_secctx.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "namespace": "p-dep-create",
+      "machineHostname": "ckad9999",
+      "question": "Create deployment `api` in namespace `p-dep-create`: image `nginx:1.25`, `3` replicas, container port `80`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_create",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deployment/api exists in namespace p-dep-create",
+          "verificationScriptFile": "q15_s1_p_dep_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '3'",
+          "verificationScriptFile": "q15_s2_p_dep_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "image = 'nginx:1.25'",
+          "verificationScriptFile": "q15_s3_p_dep_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "containerPort = '80'",
+          "verificationScriptFile": "q15_s4_p_dep_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "namespace": "p-dep-scale",
+      "machineHostname": "ckad9999",
+      "question": "Scale deployment `frontend` in namespace `p-dep-scale` to `5` replicas.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_scale",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "frontend replicas = '5'",
+          "verificationScriptFile": "q16_s1_p_dep_scale.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "namespace": "p-dep-image",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `webapp` in namespace `p-dep-image` runs `nginx:1.24` (container name `nginx`).\n&nbsp;&nbsp;- update it to `nginx:1.25`\n&nbsp;&nbsp;- set annotation `kubernetes.io/change-cause=\"upgrade to 1.25\"` on the deployment\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_image",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "image = 'nginx:1.25'",
+          "verificationScriptFile": "q17_s1_p_dep_image.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "change-cause = 'upgrade to 1.25'",
+          "verificationScriptFile": "q17_s2_p_dep_image.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "namespace": "p-dep-rollback",
+      "machineHostname": "ckad9999",
+      "question": "The latest rollout of deployment `shop-api` (namespace `p-dep-rollback`) is broken. Roll it back to the previous revision.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_rollback",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "shop-api image = 'nginx:1.25'",
+          "verificationScriptFile": "q18_s1_p_dep_rollback.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "namespace": "p-dep-env-cm",
+      "machineHostname": "ckad9999",
+      "question": "Expose all keys of ConfigMap `app-config` as environment variables in deployment `worker` (namespace `p-dep-env-cm`).\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_env_cm",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "configMap reference in pod template contains 'app-config'",
+          "verificationScriptFile": "q19_s1_p_dep_env_cm.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "namespace": "p-dep-res",
+      "machineHostname": "ckad9999",
+      "question": "Set resources on deployment `heavy` (namespace `p-dep-res`):\n&nbsp;&nbsp;requests `cpu=100m`, `memory=128Mi` &nbsp; limits `cpu=500m`, `memory=256Mi`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_res",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "requests.cpu = '100m'",
+          "verificationScriptFile": "q20_s1_p_dep_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "requests.memory = '128Mi'",
+          "verificationScriptFile": "q20_s2_p_dep_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "limits.cpu = '500m'",
+          "verificationScriptFile": "q20_s3_p_dep_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "limits.memory = '256Mi'",
+          "verificationScriptFile": "q20_s4_p_dep_res.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "namespace": "p-dep-sa",
+      "machineHostname": "ckad9999",
+      "question": "Create ServiceAccount `deployer` in namespace `p-dep-sa` and make deployment `runner` use it.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_sa",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "serviceaccount/deployer exists in namespace p-dep-sa",
+          "verificationScriptFile": "q21_s1_p_dep_sa.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "runner serviceAccountName = 'deployer'",
+          "verificationScriptFile": "q21_s2_p_dep_sa.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "namespace": "p-dep-hpa",
+      "machineHostname": "ckad9999",
+      "question": "Autoscale deployment `scaler` (namespace `p-dep-hpa`): min `2`, max `6` replicas, target CPU utilization `80%`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_hpa",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "hpa/scaler exists in namespace p-dep-hpa",
+          "verificationScriptFile": "q22_s1_p_dep_hpa.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "minReplicas = '2'",
+          "verificationScriptFile": "q22_s2_p_dep_hpa.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "maxReplicas = '6'",
+          "verificationScriptFile": "q22_s3_p_dep_hpa.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "cpu target = '80'",
+          "verificationScriptFile": "q22_s4_p_dep_hpa.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "namespace": "p-dep-probe",
+      "machineHostname": "ckad9999",
+      "question": "Add a `readinessProbe` to the `nginx` container of deployment `probe-me` (namespace `p-dep-probe`):\n&nbsp;&nbsp;`httpGet` path `/` on port `80`, `initialDelaySeconds` `5`, `periodSeconds` `10`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_probe",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "httpGet.path = '/'",
+          "verificationScriptFile": "q23_s1_p_dep_probe.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "httpGet.port = '80'",
+          "verificationScriptFile": "q23_s2_p_dep_probe.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "initialDelaySeconds = '5'",
+          "verificationScriptFile": "q23_s3_p_dep_probe.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "periodSeconds = '10'",
+          "verificationScriptFile": "q23_s4_p_dep_probe.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "namespace": "p-dep-restart",
+      "machineHostname": "ckad9999",
+      "question": "Trigger a rolling restart of all pods of deployment `cache-layer` (namespace `p-dep-restart`).\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_dep_restart",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "restartedAt annotation is set",
+          "verificationScriptFile": "q24_s1_p_dep_restart.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "namespace": "p-ds-create",
+      "machineHostname": "ckad9999",
+      "question": "Create DaemonSet `logger` in namespace `p-ds-create` running image `busybox:1.36` with command `sleep 3600`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_ds_create",
+      "concepts": [
+        "deployments",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "daemonset/logger exists in namespace p-ds-create",
+          "verificationScriptFile": "q25_s1_p_ds_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'busybox:1.36'",
+          "verificationScriptFile": "q25_s2_p_ds_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "command/args contains 'sleep 3600'",
+          "verificationScriptFile": "q25_s3_p_ds_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "namespace": "p-svc-expose-pod",
+      "machineHostname": "ckad9999",
+      "question": "Expose pod `backend` (namespace `p-svc-expose-pod`) as `ClusterIP` service `backend-svc`: port `80` -&gt; `targetPort` `8080`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_svc_expose_pod",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "service/backend-svc exists in namespace p-svc-expose-pod",
+          "verificationScriptFile": "q26_s1_p_svc_expose_pod.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "type = 'ClusterIP'",
+          "verificationScriptFile": "q26_s2_p_svc_expose_pod.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "port = '80'",
+          "verificationScriptFile": "q26_s3_p_svc_expose_pod.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "targetPort = '8080'",
+          "verificationScriptFile": "q26_s4_p_svc_expose_pod.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "selector app = 'backend'",
+          "verificationScriptFile": "q26_s5_p_svc_expose_pod.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "namespace": "p-svc-nodeport",
+      "machineHostname": "ckad9999",
+      "question": "Expose deployment `shop` (namespace `p-svc-nodeport`) as a `NodePort` service named `shop-np` on port `80`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_svc_nodeport",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "service/shop-np exists in namespace p-svc-nodeport",
+          "verificationScriptFile": "q27_s1_p_svc_nodeport.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "type = 'NodePort'",
+          "verificationScriptFile": "q27_s2_p_svc_nodeport.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "port = '80'",
+          "verificationScriptFile": "q27_s3_p_svc_nodeport.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "selector app = 'shop'",
+          "verificationScriptFile": "q27_s4_p_svc_nodeport.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "nodePort is set",
+          "verificationScriptFile": "q27_s5_p_svc_nodeport.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "namespace": "p-svc-create",
+      "machineHostname": "ckad9999",
+      "question": "Using `kubectl create service`, create `ClusterIP` service `redis` in namespace `p-svc-create` mapping port `6379` -&gt; `6379`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_svc_create",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "service/redis exists in namespace p-svc-create",
+          "verificationScriptFile": "q28_s1_p_svc_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "type = 'ClusterIP'",
+          "verificationScriptFile": "q28_s2_p_svc_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "port = '6379'",
+          "verificationScriptFile": "q28_s3_p_svc_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "targetPort = '6379'",
+          "verificationScriptFile": "q28_s4_p_svc_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "selector app = 'redis'",
+          "verificationScriptFile": "q28_s5_p_svc_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "namespace": "p-svc-run-expose",
+      "machineHostname": "ckad9999",
+      "question": "With ONE command, create pod `cache` (image `redis:7`, port `6379`) and a `ClusterIP` service `cache` for it in namespace `p-svc-run-expose`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_svc_run_expose",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/cache exists in namespace p-svc-run-expose",
+          "verificationScriptFile": "q29_s1_p_svc_run_expose.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "pod image = 'redis:7'",
+          "verificationScriptFile": "q29_s2_p_svc_run_expose.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "service/cache exists in namespace p-svc-run-expose",
+          "verificationScriptFile": "q29_s3_p_svc_run_expose.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "service port = '6379'",
+          "verificationScriptFile": "q29_s4_p_svc_run_expose.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "selector run = 'cache'",
+          "verificationScriptFile": "q29_s5_p_svc_run_expose.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "namespace": "p-ing-create",
+      "machineHostname": "ckad9999",
+      "question": "Create Ingress `web-ing` in namespace `p-ing-create`:\n&nbsp;&nbsp;host `app.example.com`, path `/api` (`pathType` `Prefix`) -&gt; service `api-svc` port `8080`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_ing_create",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "ingress/web-ing exists in namespace p-ing-create",
+          "verificationScriptFile": "q30_s1_p_ing_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "host = 'app.example.com'",
+          "verificationScriptFile": "q30_s2_p_ing_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "path = '/api'",
+          "verificationScriptFile": "q30_s3_p_ing_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "pathType = 'Prefix'",
+          "verificationScriptFile": "q30_s4_p_ing_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "backend service = 'api-svc'",
+          "verificationScriptFile": "q30_s5_p_ing_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "backend port = '8080'",
+          "verificationScriptFile": "q30_s6_p_ing_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "namespace": "p-netpol-deny",
+      "machineHostname": "ckad9999",
+      "question": "Create NetworkPolicy `default-deny-ingress` in namespace `p-netpol-deny` that denies all ingress traffic to all pods.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_netpol_deny",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "networkpolicy/default-deny-ingress exists in namespace p-netpol-deny",
+          "verificationScriptFile": "q31_s1_p_netpol_deny.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "podSelector (all pods) = '{}'",
+          "verificationScriptFile": "q31_s2_p_netpol_deny.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "policyTypes contains 'Ingress'",
+          "verificationScriptFile": "q31_s3_p_netpol_deny.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "namespace": "p-netpol-allow",
+      "machineHostname": "ckad9999",
+      "question": "Create NetworkPolicy `db-allow-frontend` in namespace `p-netpol-allow` that applies to pods with\nlabel `app=db` and allows ingress ONLY from pods with label `app=frontend` on `TCP` port `5432`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_netpol_allow",
+      "concepts": [
+        "services",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "networkpolicy/db-allow-frontend exists in namespace p-netpol-allow",
+          "verificationScriptFile": "q32_s1_p_netpol_allow.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "podSelector app = 'db'",
+          "verificationScriptFile": "q32_s2_p_netpol_allow.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "from podSelector app = 'frontend'",
+          "verificationScriptFile": "q32_s3_p_netpol_allow.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "port = '5432'",
+          "verificationScriptFile": "q32_s4_p_netpol_allow.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "namespace": "p-cm-literal",
+      "machineHostname": "ckad9999",
+      "question": "Create ConfigMap `app-cfg` in namespace `p-cm-literal` with `ENV=prod` and `TIMEOUT=30`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_cm_literal",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "configmap/app-cfg exists in namespace p-cm-literal",
+          "verificationScriptFile": "q33_s1_p_cm_literal.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "ENV = 'prod'",
+          "verificationScriptFile": "q33_s2_p_cm_literal.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "TIMEOUT = '30'",
+          "verificationScriptFile": "q33_s3_p_cm_literal.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "namespace": "p-cm-file",
+      "machineHostname": "ckad9999",
+      "question": "Create ConfigMap `file-cfg` in namespace `p-cm-file` from file `/home/candidate/app.properties`, stored under the key `config.properties`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_cm_file",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "configmap/file-cfg exists in namespace p-cm-file",
+          "verificationScriptFile": "q34_s1_p_cm_file.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "key config.properties contains 'db.host=db.local'",
+          "verificationScriptFile": "q34_s2_p_cm_file.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "namespace": "p-cm-envfile",
+      "machineHostname": "ckad9999",
+      "question": "Create ConfigMap `env-cfg` in namespace `p-cm-envfile` where each line of `/home/candidate/app.env` becomes its own key.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_cm_envfile",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "configmap/env-cfg exists in namespace p-cm-envfile",
+          "verificationScriptFile": "q35_s1_p_cm_envfile.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "DB_HOST = 'db.local'",
+          "verificationScriptFile": "q35_s2_p_cm_envfile.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "DB_PORT = '5432'",
+          "verificationScriptFile": "q35_s3_p_cm_envfile.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "namespace": "p-secret-generic",
+      "machineHostname": "ckad9999",
+      "question": "Create Secret `db-creds` in namespace `p-secret-generic` with `username=admin` and `password=S3cr3t`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_secret_generic",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "secret/db-creds exists in namespace p-secret-generic",
+          "verificationScriptFile": "q36_s1_p_secret_generic.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "username = 'admin'",
+          "verificationScriptFile": "q36_s2_p_secret_generic.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "password = 'S3cr3t'",
+          "verificationScriptFile": "q36_s3_p_secret_generic.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "namespace": "p-secret-tls",
+      "machineHostname": "ckad9999",
+      "question": "Create TLS Secret `web-tls` in namespace `p-secret-tls` from `/home/candidate/tls.crt` and `/home/candidate/tls.key`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_secret_tls",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "secret/web-tls exists in namespace p-secret-tls",
+          "verificationScriptFile": "q37_s1_p_secret_tls.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "type = 'kubernetes.io/tls'",
+          "verificationScriptFile": "q37_s2_p_secret_tls.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "namespace": "p-secret-docker",
+      "machineHostname": "ckad9999",
+      "question": "Create an image-pull Secret `regcred` in namespace `p-secret-docker`:\n&nbsp;&nbsp;server `registry.example.com`, user `ckad`, password `pass123`, email `ckad@example.com`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_secret_docker",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "secret/regcred exists in namespace p-secret-docker",
+          "verificationScriptFile": "q38_s1_p_secret_docker.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "type = 'kubernetes.io/dockerconfigjson'",
+          "verificationScriptFile": "q38_s2_p_secret_docker.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": ".dockerconfigjson contains 'registry.example.com'",
+          "verificationScriptFile": "q38_s3_p_secret_docker.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": ".dockerconfigjson contains '\"username\":\"ckad\"'",
+          "verificationScriptFile": "q38_s4_p_secret_docker.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "namespace": "p-pod-secret-env",
+      "machineHostname": "ckad9999",
+      "question": "Secret `db-secret` exists in namespace `p-pod-secret-env`. Create pod `secret-pod` (image `busybox:1.36`,\ncommand `sleep 3600`) with env var `DB_PASS` taken from key `password` of that secret.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pod_secret_env",
+      "concepts": [
+        "config",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/secret-pod exists in namespace p-pod-secret-env",
+          "verificationScriptFile": "q39_s1_p_pod_secret_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "DB_PASS secretKeyRef.name = 'db-secret'",
+          "verificationScriptFile": "q39_s2_p_pod_secret_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "DB_PASS secretKeyRef.key = 'password'",
+          "verificationScriptFile": "q39_s3_p_pod_secret_env.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "namespace": "p-job-create",
+      "machineHostname": "ckad9999",
+      "question": "Create Job `hello` in namespace `p-job-create` (image `busybox:1.36`) that runs: `echo hello ckad`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_job_create",
+      "concepts": [
+        "jobs",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "job/hello exists in namespace p-job-create",
+          "verificationScriptFile": "q40_s1_p_job_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'busybox:1.36'",
+          "verificationScriptFile": "q40_s2_p_job_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "command contains 'echo hello ckad'",
+          "verificationScriptFile": "q40_s3_p_job_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "namespace": "p-job-completions",
+      "machineHostname": "ckad9999",
+      "question": "Create Job `batch` in namespace `p-job-completions` (image `busybox:1.36`, command `echo hi`) that\nneeds `4` completions, runs `2` pods in parallel and has `backoffLimit` `2`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_job_completions",
+      "concepts": [
+        "jobs",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "job/batch exists in namespace p-job-completions",
+          "verificationScriptFile": "q41_s1_p_job_completions.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "completions = '4'",
+          "verificationScriptFile": "q41_s2_p_job_completions.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "parallelism = '2'",
+          "verificationScriptFile": "q41_s3_p_job_completions.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "backoffLimit = '2'",
+          "verificationScriptFile": "q41_s4_p_job_completions.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "namespace": "p-cron-create",
+      "machineHostname": "ckad9999",
+      "question": "Create CronJob `tick` in namespace `p-cron-create` (image `busybox:1.36`) running `date` every `5` minutes.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_cron_create",
+      "concepts": [
+        "jobs",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "cronjob/tick exists in namespace p-cron-create",
+          "verificationScriptFile": "q42_s1_p_cron_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "schedule = '*/5 * * * *'",
+          "verificationScriptFile": "q42_s2_p_cron_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "image = 'busybox:1.36'",
+          "verificationScriptFile": "q42_s3_p_cron_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "command contains 'date'",
+          "verificationScriptFile": "q42_s4_p_cron_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "namespace": "p-job-from-cron",
+      "machineHostname": "ckad9999",
+      "question": "Run CronJob `nightly` (namespace `p-job-from-cron`) right now by creating a Job named `manual-1` from it.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_job_from_cron",
+      "concepts": [
+        "jobs",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "job/manual-1 exists in namespace p-job-from-cron",
+          "verificationScriptFile": "q43_s1_p_job_from_cron.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "created from cronjob = 'manual'",
+          "verificationScriptFile": "q43_s2_p_job_from_cron.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "namespace": "p-sa-create",
+      "machineHostname": "ckad9999",
+      "question": "Create ServiceAccount `build-bot` in namespace `p-sa-create`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_sa_create",
+      "concepts": [
+        "rbac",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "serviceaccount/build-bot exists in namespace p-sa-create",
+          "verificationScriptFile": "q44_s1_p_sa_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "namespace": "p-role-create",
+      "machineHostname": "ckad9999",
+      "question": "Create Role `pod-reader` in namespace `p-role-create` allowing `get`, `list` and `watch` on pods.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_role_create",
+      "concepts": [
+        "rbac",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "role/pod-reader exists in namespace p-role-create",
+          "verificationScriptFile": "q45_s1_p_role_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "resources contains 'pods'",
+          "verificationScriptFile": "q45_s2_p_role_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "verbs contains 'get' (+2 more)",
+          "verificationScriptFile": "q45_s3_p_role_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "namespace": "p-rolebinding",
+      "machineHostname": "ckad9999",
+      "question": "Role `pod-reader` and ServiceAccount `build-bot` exist in `p-rolebinding`. Bind them with RoleBinding `read-pods`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_rolebinding",
+      "concepts": [
+        "rbac",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "rolebinding/read-pods exists in namespace p-rolebinding",
+          "verificationScriptFile": "q46_s1_p_rolebinding.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "roleRef = 'pod-reader'",
+          "verificationScriptFile": "q46_s2_p_rolebinding.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "can-i list pods as build-bot = 'yes'",
+          "verificationScriptFile": "q46_s3_p_rolebinding.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "namespace": "p-clusterrole",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;- create ServiceAccount `viewer` in namespace `p-clusterrole`\n&nbsp;&nbsp;- create ClusterRole `p-clusterrole-node-viewer` allowing `get`, `list`, `watch` on nodes\n&nbsp;&nbsp;- bind it to the SA with ClusterRoleBinding `p-clusterrole-node-viewer-bind`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_clusterrole",
+      "concepts": [
+        "rbac",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "serviceaccount/viewer exists in namespace p-clusterrole",
+          "verificationScriptFile": "q47_s1_p_clusterrole.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "binding roleRef = 'p-clusterrole-node-viewer'",
+          "verificationScriptFile": "q47_s2_p_clusterrole.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "can-i list nodes as viewer = 'yes'",
+          "verificationScriptFile": "q47_s3_p_clusterrole.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Check whether ServiceAccount `robot` in namespace `p-can-i` can\n&nbsp;&nbsp;(`1`) create deployments &nbsp; (`2`) delete deployments &nbsp; in that namespace.\nWrite the two answers (`yes/no`), one per line, to `/opt/answers/p-can-i/can-i.txt`\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_can_i",
+      "concepts": [
+        "rbac",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/answers/p-can-i/can-i.txt = 'yes no'",
+          "verificationScriptFile": "q48_s1_p_can_i.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Create namespace `p-ns-create-dev` and give it the label `env=dev`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_ns_create",
+      "concepts": [
+        "cluster",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "namespace p-ns-create-dev label env = 'dev'",
+          "verificationScriptFile": "q49_s1_p_ns_create.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "namespace": "p-quota",
+      "machineHostname": "ckad9999",
+      "question": "Create ResourceQuota `compute-q` in namespace `p-quota`: `pods=10`, `requests.cpu=2`, `requests.memory=2Gi`, `limits.cpu=4`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_quota",
+      "concepts": [
+        "cluster",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "resourcequota/compute-q exists in namespace p-quota",
+          "verificationScriptFile": "q50_s1_p_quota.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "pods = '10'",
+          "verificationScriptFile": "q50_s2_p_quota.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "requests.cpu = '2'",
+          "verificationScriptFile": "q50_s3_p_quota.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "requests.memory = '2Gi'",
+          "verificationScriptFile": "q50_s4_p_quota.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "limits.cpu = '4'",
+          "verificationScriptFile": "q50_s5_p_quota.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "namespace": "p-pdb",
+      "machineHostname": "ckad9999",
+      "question": "Create `PodDisruptionBudget` `web-pdb` in namespace `p-pdb` for pods labelled `app=web`, keeping at least `2` available.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_pdb",
+      "concepts": [
+        "cluster",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pdb/web-pdb exists in namespace p-pdb",
+          "verificationScriptFile": "q51_s1_p_pdb.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "minAvailable = '2'",
+          "verificationScriptFile": "q51_s2_p_pdb.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "selector app = 'web'",
+          "verificationScriptFile": "q51_s3_p_pdb.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Create `PriorityClass` `p-priorityclass-high` with value `100000` and description `ckad high priority`.\n\nSource: imperative practice (original ckad-practice.sh) · trainer task p_priorityclass",
+      "concepts": [
+        "cluster",
+        "practice"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "value = '100000'",
+          "verificationScriptFile": "q52_s1_p_priorityclass.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "description = 'ckad high priority'",
+          "verificationScriptFile": "q52_s2_p_priorityclass.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    }
+  ]
+}

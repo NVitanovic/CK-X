@@ -1,0 +1,971 @@
+{
+  "questions": [
+    {
+      "id": "1",
+      "namespace": "jupiter",
+      "machineHostname": "ckad9999",
+      "question": "In Namespace `jupiter` you'll find a Deployment with a `ClusterIP` Service\nnamed `jupiter-crew-svc`. Change this Service to a `NodePort` one so it's\nreachable on port `30100` on all nodes. Test the `NodePort` Service using the\ninternal IP of a node (k get nodes `-o` wide).\n\nSource: Killer.sh CKAD Simulator A 2026, question 14 · trainer task ka14",
+      "concepts": [
+        "services",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "svc/jupiter-crew-svc exists in namespace jupiter",
+          "verificationScriptFile": "q1_s1_ka14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "type = 'NodePort'",
+          "verificationScriptFile": "q1_s2_ka14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "nodePort = '30100'",
+          "verificationScriptFile": "q1_s3_ka14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "port (unchanged) = '8080'",
+          "verificationScriptFile": "q1_s4_ka14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "Service jupiter-crew-svc selects the Pods of jupiter-crew-deploy",
+          "verificationScriptFile": "q1_s5_ka14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "namespace": "moon",
+      "machineHostname": "ckad9999",
+      "question": "Team Moon needs storage.\n&nbsp;&nbsp;1. Create a StorageClass named `moon-retain` with `provisioner` `moon-retainer`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and `reclaimPolicy` `Retain`.\n&nbsp;&nbsp;2. In Namespace `moon` create a PersistentVolumeClaim named `moon-pvc` that\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;requests `3Gi` with access mode `ReadWriteOnce` and uses `moon-retain`.\n&nbsp;&nbsp;3. The claim will stay `Pending` because nothing provisions for\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`moon-retainer`. Write the event message that tells why to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/a13/pvc-reason`\n\nSource: Killer.sh CKAD Simulator A 2026, question 13 · trainer task ka13",
+      "concepts": [
+        "storage",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "storageclass/moon-retain exists",
+          "verificationScriptFile": "q2_s1_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "provisioner = 'moon-retainer'",
+          "verificationScriptFile": "q2_s2_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "reclaimPolicy = 'Retain'",
+          "verificationScriptFile": "q2_s3_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "pvc/moon-pvc exists in namespace moon",
+          "verificationScriptFile": "q2_s4_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "PVC storageClassName = 'moon-retain'",
+          "verificationScriptFile": "q2_s5_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "PVC request = '3Gi'",
+          "verificationScriptFile": "q2_s6_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "PVC accessModes contains 'ReadWriteOnce'",
+          "verificationScriptFile": "q2_s7_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "PVC phase = 'Pending'",
+          "verificationScriptFile": "q2_s8_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "/opt/course/a13/pvc-reason contains 'waiting for a volume to be created'",
+          "verificationScriptFile": "q2_s9_ka13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "namespace": "triton",
+      "machineHostname": "ckad9999",
+      "question": "Pod `mystery-pod` in Namespace `triton` keeps crashing.\n&nbsp;&nbsp;1. Write the logs of the crashed container `app` (its previous run) to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/a10/error.log`\n&nbsp;&nbsp;2. Attach an ephemeral debug container to the Pod with kubectl debug:\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;image `busybox:1`, container name `debugger`, command &nbsp;`sleep 30d`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(in the walkthrough the name was left to kubectl and that check failed)\n\nSource: Killer.sh CKAD Simulator A 2026, question 10 · trainer task ka10",
+      "concepts": [
+        "troubleshooting",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/course/a10/error.log contains 'E111-7894'",
+          "verificationScriptFile": "q3_s1_ka10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "ephemeral container 'debugger' added",
+          "verificationScriptFile": "q3_s2_ka10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "debugger image",
+          "verificationScriptFile": "q3_s3_ka10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "debugger command",
+          "verificationScriptFile": "q3_s4_ka10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "namespace": "neptune",
+      "machineHostname": "ckad9999",
+      "question": "In Namespace `neptune` create a Deployment named `neptune-10ab` with\n&nbsp;&nbsp;• `3` replicas, image `httpd:2-alpine`\n&nbsp;&nbsp;• container name `neptune-pod-10ab`\n&nbsp;&nbsp;• memory request `20Mi` and memory limit `50Mi`\n&nbsp;&nbsp;• ServiceAccount `neptune-sa-v2` (already exists)\nAll Pods should be running.\n\nSource: Killer.sh CKAD Simulator A 2026, question 2 · trainer task ka02",
+      "concepts": [
+        "deployments",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/neptune-10ab exists in namespace neptune",
+          "verificationScriptFile": "q4_s1_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '3'",
+          "verificationScriptFile": "q4_s2_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "container name = 'neptune-pod-10ab'",
+          "verificationScriptFile": "q4_s3_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image = 'httpd:2-alpine'",
+          "verificationScriptFile": "q4_s4_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "requests.memory = '20Mi'",
+          "verificationScriptFile": "q4_s5_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "limits.memory = '50Mi'",
+          "verificationScriptFile": "q4_s6_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "serviceAccountName = 'neptune-sa-v2'",
+          "verificationScriptFile": "q4_s7_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "deploy/neptune-10ab has all replicas ready",
+          "verificationScriptFile": "q4_s8_ka02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "The DevOps team would like to get the list of all Namespaces in the cluster.\nSave the list to\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/a1/namespaces`\nExtra columns such as STATUS and AGE are fine.\n\nSource: Killer.sh CKAD Simulator A 2026, question 1 · trainer task ka01",
+      "concepts": [
+        "query",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/course/a1/namespaces contains 'kube-system'",
+          "verificationScriptFile": "q5_s1_ka01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/course/a1/namespaces contains 'kube-public'",
+          "verificationScriptFile": "q5_s2_ka01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "/opt/course/a1/namespaces contains 'default'",
+          "verificationScriptFile": "q5_s3_ka01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "namespace": "moon",
+      "machineHostname": "ckad9999",
+      "question": "Team Moon has a webserver Deployment `web-moon` in Namespace `moon`. Its Pods\nare stuck in `ContainerCreating` because a ConfigMap is missing.\nCreate ConfigMap `configmap-web-moon-html` with the content of\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/a15/web-moon.html`\nunder the key `index.html`. The Pods should then run.\nTest the nginx configuration, for example with curl from a temporary Pod.\n\nSource: Killer.sh CKAD Simulator A 2026, question 15 · trainer task ka15",
+      "concepts": [
+        "config",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "cm/configmap-web-moon-html exists in namespace moon",
+          "verificationScriptFile": "q6_s1_ka15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "ConfigMap key index.html holds the original page",
+          "verificationScriptFile": "q6_s2_ka15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "deploy/web-moon has all replicas ready",
+          "verificationScriptFile": "q6_s3_ka15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "page served by",
+          "verificationScriptFile": "q6_s4_ka15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "namespace": "willow",
+      "machineHostname": "ckad9999",
+      "question": "Pod `secret-handler` runs in Namespace `willow`. Its YAML is at\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/b14/secret-handler.yaml`\n&nbsp;&nbsp;1. Create Secret `secret1` with &nbsp;`user=test` &nbsp;and &nbsp;`pass=pwd` . Its content\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;should be available in Pod `secret-handler` as the environment\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;variables `SECRET1_USER` and `SECRET1_PASS`.\n&nbsp;&nbsp;2. There is YAML for another Secret at &nbsp;`/opt/course/b14/secret2.yaml` .\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create this Secret and mount it inside the same Pod at `/tmp/secret2`.\n&nbsp;&nbsp;3. Save your changed Pod YAML as\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/b14/secret-handler-new.yaml`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and recreate the Pod from it. Keep the Pod's existing settings.\n\nSource: Killer.sh CKAD Simulator B 2026, question 14 · trainer task kb14",
+      "concepts": [
+        "config",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "secret/secret1 exists in namespace willow",
+          "verificationScriptFile": "q7_s1_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "secret1 user = 'test'",
+          "verificationScriptFile": "q7_s2_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "secret1 pass = 'pwd'",
+          "verificationScriptFile": "q7_s3_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "secret/secret2 exists in namespace willow",
+          "verificationScriptFile": "q7_s4_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "pod/secret-handler exists in namespace willow",
+          "verificationScriptFile": "q7_s5_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "SECRET1_USER from = 'secret1/user'",
+          "verificationScriptFile": "q7_s6_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "SECRET1_PASS from = 'secret1/pass'",
+          "verificationScriptFile": "q7_s7_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "volume from secret2 contains 'secret2'",
+          "verificationScriptFile": "q7_s8_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "mountPath contains '/tmp/secret2'",
+          "verificationScriptFile": "q7_s9_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "10",
+          "description": "existing env SECRET_HANDLER_ID kept = '3cf3f8f6'",
+          "verificationScriptFile": "q7_s10_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "11",
+          "description": "pod/secret-handler is Running",
+          "verificationScriptFile": "q7_s11_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "12",
+          "description": "/opt/course/b14/secret-handler-new.yaml contains 'SECRET1_USER'",
+          "verificationScriptFile": "q7_s12_kb14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "namespace": "titan",
+      "machineHostname": "ckad9999",
+      "question": "In Namespace `titan`, Deployment `harvester` runs the application container\n`harvester` and a native sidecar container `harvester-sidecar` (an\n`initContainer` with `restartPolicy`: `Always`).\n&nbsp;&nbsp;1. container `harvester`: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;`imagePullPolicy` `IfNotPresent`\n&nbsp;&nbsp;2. sidecar `harvester-sidecar`: &nbsp; &nbsp;`imagePullPolicy` `Never`\n&nbsp;&nbsp;3. the Pods should get `60` seconds to shut down gracefully\n\nSource: Killer.sh CKAD Simulator A 2026, question 16 · trainer task ka16",
+      "concepts": [
+        "deployments",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/harvester exists in namespace titan",
+          "verificationScriptFile": "q8_s1_ka16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "harvester imagePullPolicy = 'IfNotPresent'",
+          "verificationScriptFile": "q8_s2_ka16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "sidecar imagePullPolicy = 'Never'",
+          "verificationScriptFile": "q8_s3_ka16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "sidecar restartPolicy (still a sidecar) = 'Always'",
+          "verificationScriptFile": "q8_s4_ka16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "terminationGracePeriodSeconds = '60'",
+          "verificationScriptFile": "q8_s5_ka16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "deploy/harvester has all replicas ready",
+          "verificationScriptFile": "q8_s6_ka16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "namespace": "aspen",
+      "machineHostname": "ckad9999",
+      "question": "A Deployment in Namespace `aspen` was updated recently, but the latest\nrevision is broken: `0` of `3` Pods become ready.\nCheck the rollout history and roll the Deployment back to a revision that\nworks. All `3` Pods should be ready again.\n\nSource: Killer.sh CKAD Simulator B 2026, question 8 · trainer task kb08",
+      "concepts": [
+        "deployments",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/aspen-api exists in namespace aspen",
+          "verificationScriptFile": "q9_s1_kb08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image (a working revision)",
+          "verificationScriptFile": "q9_s2_kb08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "deploy/aspen-api has all replicas ready",
+          "verificationScriptFile": "q9_s3_kb08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "namespace": "t1",
+      "machineHostname": "ckad9999",
+      "question": "Two canary setups are managed with Kustomize under &nbsp;`/opt/course/b17`\nBoth have Deployments `web-current` and `web-canary` behind Service `web`.\n&nbsp;&nbsp;• `t1/` deploys into Namespace `t1`. Change it to `4` Pods in total and `0%` of\n&nbsp;&nbsp;&nbsp;&nbsp;the traffic to the canary: `4` current, `0` canary.\n&nbsp;&nbsp;• `t2/` has a base and a prod overlay and deploys into Namespace `t2`.\n&nbsp;&nbsp;&nbsp;&nbsp;Change ONLY the prod overlay: `10` Pods in total with `20%` canary\n&nbsp;&nbsp;&nbsp;&nbsp;traffic: `8` current, `2` canary.\nApply both with kubectl apply `-k` and check the result, e.g. by calling\nService `web` a few times from a temporary Pod.\n\nSource: Killer.sh CKAD Simulator B 2026, question 17 · trainer task kb17",
+      "concepts": [
+        "deployments",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "t1 web-current replicas = '4'",
+          "verificationScriptFile": "q10_s1_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "t1 web-canary replicas = '0'",
+          "verificationScriptFile": "q10_s2_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "t2 web-current replicas = '8'",
+          "verificationScriptFile": "q10_s3_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "t2 web-canary replicas = '2'",
+          "verificationScriptFile": "q10_s4_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "t1 files render = 'web-canary 0 web-current 4'",
+          "verificationScriptFile": "q10_s5_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "t2/prod renders = 'web-canary 2 web-current 8'",
+          "verificationScriptFile": "q10_s6_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "t2/base files are unchanged",
+          "verificationScriptFile": "q10_s7_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "deploy/web-current has all replicas ready",
+          "verificationScriptFile": "q10_s8_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "deploy/web-current has all replicas ready",
+          "verificationScriptFile": "q10_s9_kb17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "namespace": "cedar",
+      "machineHostname": "ckad9999",
+      "question": "In Namespace `cedar` there are Pods with the label `id=frontend` and Pods with\nthe label `id=api` (behind Service `api`).\nCreate a NetworkPolicy named `np1` that restricts the OUTGOING traffic of the\n`frontend` Pods. They may only connect to\n&nbsp;&nbsp;• Pods with the label `id=api`\n&nbsp;&nbsp;• DNS: port `53`, both `UDP` and `TCP`\nEverything else, e.g. external sites, should time out.\nTest it from a `frontend` Pod: `wget -qO- -T 3 http://api` &nbsp;(works) and\n`wget -qO- -T 3 http://example.com` &nbsp;(times out — if your cluster's network\nplugin enforces NetworkPolicies).\n\nSource: Killer.sh CKAD Simulator B 2026, question 13 · trainer task kb13",
+      "concepts": [
+        "networking",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "netpol/np1 exists in namespace cedar",
+          "verificationScriptFile": "q11_s1_kb13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "podSelector id = 'frontend'",
+          "verificationScriptFile": "q11_s2_kb13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "policyTypes = 'Egress'",
+          "verificationScriptFile": "q11_s3_kb13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "egress allowed to Pods with id=api",
+          "verificationScriptFile": "q11_s4_kb13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "DNS port 53 UDP+TCP allowed (to any destination)",
+          "verificationScriptFile": "q11_s5_kb13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "namespace": "ceres",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `slow-starter` in Namespace `ceres` needs about `10` seconds to boot.\nAdd a probe that only runs while the container is starting:\n&nbsp;&nbsp;• HTTP GET on path `/` port `80`\n&nbsp;&nbsp;• first check after an initial delay of `10` seconds\nThe Pod must become ready.\n\nSource: Killer.sh CKAD Simulator A 2026, question 8 · trainer task ka08",
+      "concepts": [
+        "probes",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/slow-starter exists in namespace ceres",
+          "verificationScriptFile": "q12_s1_ka08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "startupProbe path = '/'",
+          "verificationScriptFile": "q12_s2_ka08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "startupProbe port = '80'",
+          "verificationScriptFile": "q12_s3_ka08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "startupProbe initialDelaySeconds = '10'",
+          "verificationScriptFile": "q12_s4_ka08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "deploy/slow-starter has all replicas ready",
+          "verificationScriptFile": "q12_s5_ka08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. In Namespace `pine-project-1` count the ConfigMaps that have the label\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`purpose=cache` and write only the number to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/b1/cache-count`\n&nbsp;&nbsp;2. In Namespace `pine-project-2` delete all ConfigMaps with the label\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`purpose=expired`. Leave every other ConfigMap in place.\n\nSource: Killer.sh CKAD Simulator B 2026, question 1 · trainer task kb01",
+      "concepts": [
+        "config",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "cache-count = '14'",
+          "verificationScriptFile": "q13_s1_kb01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "purpose=expired ConfigMaps left = '0'",
+          "verificationScriptFile": "q13_s2_kb01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "other ConfigMaps in pine-project-2 kept = '4'",
+          "verificationScriptFile": "q13_s3_kb01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "ConfigMaps in pine-project-1 untouched = '20'",
+          "verificationScriptFile": "q13_s4_kb01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "namespace": "maple",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. Create a PersistentVolume named `maple-pv`: `2Gi`, access mode\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ReadWriteOnce`, `hostPath` `/Volumes/Data`, no `storageClassName`.\n&nbsp;&nbsp;2. In Namespace `maple` create a PersistentVolumeClaim `maple-pvc`: `2Gi`,\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ReadWriteOnce`, no `storageClassName`. It should bind to `maple-pv`.\n&nbsp;&nbsp;3. In Namespace `maple` create a Deployment `maple-deploy`, image\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpd:2-alpine`, that mounts the claim at `/tmp/project-data`.\n(Unlike the simulator, this cluster has a default StorageClass. The node\n&nbsp;may not have `/Volumes/Data`: `hostPath` type `DirectoryOrCreate` is fine.)\n\nSource: Killer.sh CKAD Simulator B 2026, question 12 · trainer task kb12",
+      "concepts": [
+        "storage",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pv/maple-pv exists",
+          "verificationScriptFile": "q14_s1_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "PV capacity = '2Gi'",
+          "verificationScriptFile": "q14_s2_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "PV accessModes contains 'ReadWriteOnce'",
+          "verificationScriptFile": "q14_s3_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "PV hostPath = '/Volumes/Data'",
+          "verificationScriptFile": "q14_s4_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "PV storageClassName (none) is empty",
+          "verificationScriptFile": "q14_s5_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "pvc/maple-pvc exists in namespace maple",
+          "verificationScriptFile": "q14_s6_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "PVC storageClassName (none) is empty",
+          "verificationScriptFile": "q14_s7_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "PVC request = '2Gi'",
+          "verificationScriptFile": "q14_s8_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "PVC bound to = 'maple-pv'",
+          "verificationScriptFile": "q14_s9_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "10",
+          "description": "PVC phase = 'Bound'",
+          "verificationScriptFile": "q14_s10_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "11",
+          "description": "deploy/maple-deploy exists in namespace maple",
+          "verificationScriptFile": "q14_s11_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "12",
+          "description": "Deployment uses the claim contains 'maple-pvc'",
+          "verificationScriptFile": "q14_s12_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "13",
+          "description": "mountPath contains '/tmp/project-data'",
+          "verificationScriptFile": "q14_s13_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "14",
+          "description": "deploy/maple-deploy has all replicas ready",
+          "verificationScriptFile": "q14_s14_kb12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "namespace": "neptune",
+      "machineHostname": "ckad9999",
+      "question": "Team Neptune needs a Job template located at\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/course/a3/job.yaml`\nThe Job should\n&nbsp;&nbsp;• run image `busybox:1` and execute &nbsp; `sleep 2 &amp;&amp; echo done`\n&nbsp;&nbsp;• be in Namespace `neptune`, run `3` times in total, `2` runs in parallel\n&nbsp;&nbsp;• be named `neb-new-job`, container named `neb-new-job-container`\n&nbsp;&nbsp;• label each Pod &nbsp; `id: awesome-job`\nStart the Job and check its history: there should be `3` completions.\n\nSource: Killer.sh CKAD Simulator A 2026, question 3 · trainer task ka03",
+      "concepts": [
+        "jobs",
+        "a"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/course/a3/job.yaml contains 'kind: Job'",
+          "verificationScriptFile": "q15_s1_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "job/neb-new-job exists in namespace neptune",
+          "verificationScriptFile": "q15_s2_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "completions = '3'",
+          "verificationScriptFile": "q15_s3_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "parallelism = '2'",
+          "verificationScriptFile": "q15_s4_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "container name = 'neb-new-job-container'",
+          "verificationScriptFile": "q15_s5_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "image contains 'busybox'",
+          "verificationScriptFile": "q15_s6_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "command contains 'sleep 2'",
+          "verificationScriptFile": "q15_s7_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "command contains 'echo done'",
+          "verificationScriptFile": "q15_s8_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "Pod label id = 'awesome-job'",
+          "verificationScriptFile": "q15_s9_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "10",
+          "description": "3 completions",
+          "verificationScriptFile": "q15_s10_ka03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "namespace": "walnut",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `walnut-app` in Namespace `walnut` has its settings `GREETING` and\nTARGET hard-coded as environment variables.\n&nbsp;&nbsp;1. Create ConfigMap `walnut-config` with the keys `GREETING` and TARGET and\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the same values the Deployment uses now\n&nbsp;&nbsp;2. Annotate the ConfigMap with &nbsp;`managed-by=team-walnut`\n&nbsp;&nbsp;3. Change the Deployment so both variables are read from `walnut-config`,\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and make sure the new Pod runs\n\nSource: Killer.sh CKAD Simulator B 2026, question 11 · trainer task kb11",
+      "concepts": [
+        "config",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "cm/walnut-config exists in namespace walnut",
+          "verificationScriptFile": "q16_s1_kb11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "ConfigMap GREETING has the original value",
+          "verificationScriptFile": "q16_s2_kb11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "ConfigMap TARGET has the original value",
+          "verificationScriptFile": "q16_s3_kb11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "annotation managed-by = 'team-walnut'",
+          "verificationScriptFile": "q16_s4_kb11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "from ConfigMap walnut-config (+1 more)",
+          "verificationScriptFile": "q16_s5_kb11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "deploy/walnut-app has all replicas ready",
+          "verificationScriptFile": "q16_s6_kb11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Team Oak needs some housekeeping in Namespace `oak`.\n&nbsp;&nbsp;1. Add the label `protected=true` to all Pods with the label `type=worker` or\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`type=runner`.\n&nbsp;&nbsp;2. Then add the annotation &nbsp;`protected=\"do not delete this pod\"` &nbsp;to all\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pods that have the label `protected=true`.\n\nSource: Killer.sh CKAD Simulator B 2026, question 3 · trainer task kb03",
+      "concepts": [
+        "labels",
+        "b"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "all worker/runner Pods labelled and annotated",
+          "verificationScriptFile": "q17_s1_kb03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "no other Pod got the protected label",
+          "verificationScriptFile": "q17_s2_kb03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    }
+  ]
+}

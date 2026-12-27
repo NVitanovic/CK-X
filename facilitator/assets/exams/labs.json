@@ -1,74 +1,164 @@
 {
-    "labs": [
-      {
-        "id": "ckad-001",
-        "assetPath": "assets/exams/ckad/001",
-        "name": "CKAD Comprehensive Lab - 1",
-        "category": "CKAD",
-        "description": "Hands-on exercises covering core Kubernetes concepts, pod configuration, deployments, and services with practical tasks for application deployment in a cluster.",
-        "warmUpTimeInSeconds": 260,
-         "difficulty": "Medium",
-         "examDurationInMinutes": 120
-      },
-      {
-        "id": "ckad-002",
-        "assetPath": "assets/exams/ckad/002",
-        "name": "CKAD Comprehensive Lab - 2",
-        "category": "CKAD",
-        "description": "Series of practical tasks on multi-container pods, pod design patterns, configuration, services, and networking in Kubernetes environments.",
-        "warmUpTimeInSeconds": 260,
-        "difficulty": "Hard",
-        "examDurationInMinutes": 120
-      },
-      {
-        "id": "cks-001",
-        "assetPath": "assets/exams/cks/001",
-        "name": "CKS Practice Lab - Kubernetes Security Essentials",
-        "category": "CKS",
-        "description": "Practice essential Kubernetes security concepts including network policies, RBAC, supply chain security, and runtime protection",
-        "warmUpTimeInSeconds": 260,
-        "difficulty": "Hard",
-        "examDurationInMinutes": 120
-      },
-      {
-        "id": "cka-002",
-        "assetPath": "assets/exams/cka/002",
-        "name": "CKA Practice Lab - Advanced Administration",
-        "category": "CKA",
-        "description": "Comprehensive lab covering advanced Kubernetes administration topics including storage, networking, security, and troubleshooting with focus on real-world scenarios, updated with the latest CKA exam curriculum changes.",
-        "warmUpTimeInSeconds": 360,
-        "difficulty": "Hard",
-        "examDurationInMinutes": 120
-      },
-      {
-        "id": "cka-001",
-        "assetPath": "assets/exams/cka/001",
-        "name": "CKA Practice Lab - Core Concepts",
-        "category": "CKA",
-        "description": "Practice essential Kubernetes administrator tasks covering cluster management, networking, storage, and security",
-        "warmUpTimeInSeconds": 260,
-        "difficulty": "Easy",
-        "examDurationInMinutes": 60
-      },
-      {
-        "id": "docker-001",
-        "assetPath": "assets/exams/other/001",
-        "name": "Docker Speed Run - Core Concepts",
-        "category": "Other",
-        "description": "Fast-paced practice lab covering Docker fundamentals including images, containers, volumes, networking, OCI, logging, and security best practices.",
-        "warmUpTimeInSeconds": 120,
-        "difficulty": "Medium",
-        "examDurationInMinutes": 90
-      },
-      {
-        "id": "helm-001",
-        "assetPath": "assets/exams/other/002",
-        "name": "Helm Fundamentals Lab",
-        "category": "Other",
-        "description": "Comprehensive lab covering Helm basics including chart installation, repositories, customization, packaging, debugging, and advanced Helm operations for Kubernetes applications.",
-        "warmUpTimeInSeconds": 260,
-        "difficulty": "Medium",
-        "examDurationInMinutes": 90
-      }
-    ]
-  } 
+  "labs": [
+    {
+      "id": "ckad-001",
+      "assetPath": "assets/exams/ckad/001",
+      "name": "CKAD Comprehensive Lab - 1",
+      "category": "CKAD",
+      "description": "Hands-on exercises covering core Kubernetes concepts, pod configuration, deployments, and services with practical tasks for application deployment in a cluster.",
+      "warmUpTimeInSeconds": 260,
+      "difficulty": "Medium",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "ckad-002",
+      "assetPath": "assets/exams/ckad/002",
+      "name": "CKAD Comprehensive Lab - 2",
+      "category": "CKAD",
+      "description": "Series of practical tasks on multi-container pods, pod design patterns, configuration, services, and networking in Kubernetes environments.",
+      "warmUpTimeInSeconds": 260,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "cks-001",
+      "assetPath": "assets/exams/cks/001",
+      "name": "CKS Practice Lab - Kubernetes Security Essentials",
+      "category": "CKS",
+      "description": "Practice essential Kubernetes security concepts including network policies, RBAC, supply chain security, and runtime protection",
+      "warmUpTimeInSeconds": 260,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "cka-002",
+      "assetPath": "assets/exams/cka/002",
+      "name": "CKA Practice Lab - Advanced Administration",
+      "category": "CKA",
+      "description": "Comprehensive lab covering advanced Kubernetes administration topics including storage, networking, security, and troubleshooting with focus on real-world scenarios, updated with the latest CKA exam curriculum changes.",
+      "warmUpTimeInSeconds": 360,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "cka-001",
+      "assetPath": "assets/exams/cka/001",
+      "name": "CKA Practice Lab - Core Concepts",
+      "category": "CKA",
+      "description": "Practice essential Kubernetes administrator tasks covering cluster management, networking, storage, and security",
+      "warmUpTimeInSeconds": 260,
+      "difficulty": "Easy",
+      "examDurationInMinutes": 60
+    },
+    {
+      "id": "docker-001",
+      "assetPath": "assets/exams/other/001",
+      "name": "Docker Speed Run - Core Concepts",
+      "category": "Other",
+      "description": "Fast-paced practice lab covering Docker fundamentals including images, containers, volumes, networking, OCI, logging, and security best practices.",
+      "warmUpTimeInSeconds": 120,
+      "difficulty": "Medium",
+      "examDurationInMinutes": 90
+    },
+    {
+      "id": "helm-001",
+      "assetPath": "assets/exams/other/002",
+      "name": "Helm Fundamentals Lab",
+      "category": "Other",
+      "description": "Comprehensive lab covering Helm basics including chart installation, repositories, customization, packaging, debugging, and advanced Helm operations for Kubernetes applications.",
+      "warmUpTimeInSeconds": 260,
+      "difficulty": "Medium",
+      "examDurationInMinutes": 90
+    },
+    {
+      "id": "ckad-trainer-pdf-1",
+      "assetPath": "assets/exams/ckad/101",
+      "name": "CKAD Exam PDF - Part 1 (Q1-Q17)",
+      "category": "CKAD",
+      "description": "CKAD exam PDF scenarios 1-17 (ckad-trainer.sh): secrets, resources, CronJobs, probes, service accounts, rollouts, logs and more.",
+      "warmUpTimeInSeconds": 290,
+      "difficulty": "Medium",
+      "examDurationInMinutes": 45
+    },
+    {
+      "id": "ckad-trainer-pdf-2",
+      "assetPath": "assets/exams/ckad/102",
+      "name": "CKAD Exam PDF - Part 2 (Q18-Q33)",
+      "category": "CKAD",
+      "description": "CKAD exam PDF scenarios 18-33 (ckad-trainer.sh). Q24 and Q27 reuse the object names of Q3 and Q2, so the PDF is split into two labs.",
+      "warmUpTimeInSeconds": 280,
+      "difficulty": "Medium",
+      "examDurationInMinutes": 45
+    },
+    {
+      "id": "ckad-trainer-drills",
+      "assetPath": "assets/exams/ckad/103",
+      "name": "CKAD Exam PDF - Drills",
+      "category": "CKAD",
+      "description": "15 drills built from the short questions of the CKAD exam PDF; answers go into files under /opt/drills.",
+      "warmUpTimeInSeconds": 270,
+      "difficulty": "Easy",
+      "examDurationInMinutes": 50
+    },
+    {
+      "id": "ckad-trainer-killer-a",
+      "assetPath": "assets/exams/ckad/104",
+      "name": "Killer.sh CKAD Simulator A 2026",
+      "category": "CKAD",
+      "description": "All 17 questions of Killer.sh CKAD Simulator A 2026 in the original order, adapted to the CK-X cluster; answer files in /opt/course/N.",
+      "warmUpTimeInSeconds": 290,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "ckad-trainer-killer-b",
+      "assetPath": "assets/exams/ckad/105",
+      "name": "Killer.sh CKAD Simulator B 2026",
+      "category": "CKAD",
+      "description": "All 17 questions of Killer.sh CKAD Simulator B 2026 in the original order, adapted to the CK-X cluster; answer files in /opt/course/N.",
+      "warmUpTimeInSeconds": 290,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "ckad-trainer-imperative",
+      "assetPath": "assets/exams/ckad/106",
+      "name": "CKAD Imperative Commands Speed Run",
+      "category": "CKAD",
+      "description": "The 52 fast kubectl tasks of the imperative practice mode, each in its own namespace p-<task>: run, create, expose, set, scale, rollout, RBAC and more.",
+      "warmUpTimeInSeconds": 600,
+      "difficulty": "Easy",
+      "examDurationInMinutes": 50
+    },
+    {
+      "id": "ckad-trainer-mix-ab",
+      "assetPath": "assets/exams/ckad/107",
+      "name": "Killer.sh A + B - random mix",
+      "category": "CKAD",
+      "description": "17 questions drawn at random from Killer.sh Simulators A and B (seed 2026); answer files in /opt/course/aN and /opt/course/bN. Questions: ka14 ka13 ka10 ka02 ka01 ka15 kb14 ka16 kb08 kb17 kb13 ka08 kb01 kb12 ka03 kb11 kb03",
+      "warmUpTimeInSeconds": 290,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "ckad-trainer-mix-pdf-a",
+      "assetPath": "assets/exams/ckad/108",
+      "name": "CKAD PDF + Killer.sh A - random mix",
+      "category": "CKAD",
+      "description": "17 questions drawn at random from the CKAD exam PDF and Killer.sh Simulator A (seed 2026). Questions: q08 q14 ka04 ka16 q29 ka06 ka12 q33 q17 q26 ka07 ka05 ka01 ka03 q22 q31 q16",
+      "warmUpTimeInSeconds": 290,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    },
+    {
+      "id": "ckad-trainer-mix-pdf-b",
+      "assetPath": "assets/exams/ckad/109",
+      "name": "CKAD PDF + Killer.sh B - random mix",
+      "category": "CKAD",
+      "description": "17 questions drawn at random from the CKAD exam PDF and Killer.sh Simulator B (seed 2026). Questions: q31 q20 q08 kb07 q12 kb01 kb09 kb06 kb11 kb05 q29 kb16 q25 q26 q23 q07 kb14",
+      "warmUpTimeInSeconds": 290,
+      "difficulty": "Hard",
+      "examDurationInMinutes": 120
+    }
+  ]
+}

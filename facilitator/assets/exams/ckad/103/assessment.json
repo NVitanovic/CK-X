@@ -1,0 +1,765 @@
+{
+  "questions": [
+    {
+      "id": "1",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Write the output of each command to the given file:\n&nbsp;&nbsp;1. all namespaces &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d01/namespaces.txt`\n&nbsp;&nbsp;2. all pods in all namespaces &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d01/all-pods.txt`\n&nbsp;&nbsp;3. pods of namespace `drill-list`, sorted by name &nbsp; &nbsp; -&gt; `/opt/drills/d01/sorted.txt`\n&nbsp;&nbsp;4. ONLY the name and namespace of every pod in\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`drill-list`, using a jsonpath expression &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d01/jsonpath.txt`\n&nbsp;&nbsp;5. services of namespace `drill-list` &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d01/services.txt`\n&nbsp;&nbsp;6. secrets in all namespaces &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d01/secrets.txt`\n&nbsp;&nbsp;7. service accounts in all namespaces &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d01/sa.txt`\n\nSource: Part 1 Q21 Q22 Q23 Q46 Q55 Q59 Q60 Q90 Q91 · trainer task d01",
+      "concepts": [
+        "query",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/drills/d01/namespaces.txt contains 'drill-list' (+1 more)",
+          "verificationScriptFile": "q1_s1_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/drills/d01/all-pods.txt contains 'kube-system' (+1 more)",
+          "verificationScriptFile": "q1_s2_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "/opt/drills/d01/sorted.txt contains 'charlie' (+1 more)",
+          "verificationScriptFile": "q1_s3_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/opt/drills/d01/jsonpath.txt contains 'drill-list' (+1 more)",
+          "verificationScriptFile": "q1_s4_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/drills/d01/services.txt contains 'lister'",
+          "verificationScriptFile": "q1_s5_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "/opt/drills/d01/secrets.txt contains 'drill-token' (+1 more)",
+          "verificationScriptFile": "q1_s6_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "/opt/drills/d01/sa.txt contains 'kube-system'",
+          "verificationScriptFile": "q1_s7_d01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "namespace": "drill-multi",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-multi`:\n&nbsp;&nbsp;1. create pod `busybox` with three containers, image `busybox:1.36`:\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`busybox1`: `echo hello from busybox1; sleep 3600`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`busybox2`: `echo hello from busybox2; sleep 3600`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`busybox3`: `echo hello from busybox3; sleep 3600`\n&nbsp;&nbsp;2. save the logs of container `busybox2` &nbsp; -&gt; `/opt/drills/d02/busybox2.log`\n&nbsp;&nbsp;3. run `ls /` in container `busybox3` &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d02/ls.txt`\n&nbsp;&nbsp;4. (no file) how would you see the logs of the previous instance of\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`busybox2` if it had crashed?\n\nSource: Part 1 Q24 Q25 Q26 Q63 Q82 · trainer task d02",
+      "concepts": [
+        "observability",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/busybox exists in namespace drill-multi",
+          "verificationScriptFile": "q2_s1_d02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "containers = 'busybox1 busybox2 busybox3'",
+          "verificationScriptFile": "q2_s2_d02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "busybox3 command contains 'hello from busybox3'",
+          "verificationScriptFile": "q2_s3_d02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/opt/drills/d02/busybox2.log contains 'hello from busybox2'",
+          "verificationScriptFile": "q2_s4_d02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "busybox2.log does not contain 'hello from busybox1'",
+          "verificationScriptFile": "q2_s5_d02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "/opt/drills/d02/ls.txt contains 'etc'",
+          "verificationScriptFile": "q2_s6_d02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "namespace": "drill-labels",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-labels`:\n&nbsp;&nbsp;1. create `5` `nginx` pods: `nginx-dev1`, `nginx-dev2`, `nginx-dev3` with label\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`env=dev` and `nginx-prod1`, `nginx-prod2` with label `env=prod`\n&nbsp;&nbsp;2. add the label `app=nginx` to all five pods\n&nbsp;&nbsp;3. change the label of `nginx-dev3` to `env=uat`\n&nbsp;&nbsp;4. write the pods with `env=dev` OR `env=prod`, with their labels shown,\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to `/opt/drills/d03/selected.txt`\n&nbsp;&nbsp;5. write all pods with an ENV column (label as a column) to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/drills/d03/env-column.txt`\n\nSource: Part 1 Q27 Q28 Q29 Q30 Q64 Q65 Q83 Q84 · trainer task d03",
+      "concepts": [
+        "labels",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "nginx-dev1 env = 'dev' (+9 more)",
+          "verificationScriptFile": "q3_s1_d03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/drills/d03/selected.txt contains 'nginx-prod2' (+3 more)",
+          "verificationScriptFile": "q3_s2_d03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "/opt/drills/d03/env-column.txt contains 'ENV'",
+          "verificationScriptFile": "q3_s3_d03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "namespace": "drill-cm",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-cm`:\n&nbsp;&nbsp;1. create the file `/opt/drills/d04/config.txt` containing two lines\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key1=value1`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key2=value2`\n&nbsp;&nbsp;2. create ConfigMap `keyvalcfgmap` from that file (`--from-file`)\n&nbsp;&nbsp;3. create ConfigMap `myconfigmap` with the literal `appname=myapp`\n&nbsp;&nbsp;4. write the YAML of `keyvalcfgmap` to `/opt/drills/d04/keyvalcfgmap.yaml`\n&nbsp;&nbsp;5. list all ConfigMaps of the cluster to `/opt/drills/d04/all-cm.txt`\n\nSource: Part 1 Q33 Q34 Q35 Q47 Q71 · trainer task d04",
+      "concepts": [
+        "config",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/drills/d04/config.txt contains 'key2=value2'",
+          "verificationScriptFile": "q4_s1_d04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "cm/keyvalcfgmap exists in namespace drill-cm (+1 more)",
+          "verificationScriptFile": "q4_s2_d04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "cm/myconfigmap exists in namespace drill-cm (+1 more)",
+          "verificationScriptFile": "q4_s3_d04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/opt/drills/d04/keyvalcfgmap.yaml contains 'kind: ConfigMap'",
+          "verificationScriptFile": "q4_s4_d04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/drills/d04/all-cm.txt contains 'kube-root-ca.crt'",
+          "verificationScriptFile": "q4_s5_d04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "namespace": "drill-sec",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-sec`:\n&nbsp;&nbsp;1. create ServiceAccount `admin`\n&nbsp;&nbsp;2. write its YAML to `/opt/drills/d05/admin-sa.yaml`\n&nbsp;&nbsp;3. create secret `mysecret` with `user=myuser` and `password=mypassword`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the PDF's `correct` answer uses another name and swapped keys — wrong)\n\nSource: Part 1 Q44 Q45 Q72 · trainer task d05",
+      "concepts": [
+        "config",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "sa/admin exists in namespace drill-sec",
+          "verificationScriptFile": "q5_s1_d05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/drills/d05/admin-sa.yaml contains 'kind: ServiceAccount'",
+          "verificationScriptFile": "q5_s2_d05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "secret/mysecret exists in namespace drill-sec",
+          "verificationScriptFile": "q5_s3_d05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "user = 'myuser'",
+          "verificationScriptFile": "q5_s4_d05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "password = 'mypassword'",
+          "verificationScriptFile": "q5_s5_d05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "namespace": "drill-probe",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-probe`:\n&nbsp;&nbsp;1. write the documentation of all `livenessProbe` options (kubectl explain)\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to `/opt/drills/d06/explain.txt`\n&nbsp;&nbsp;2. create pod `nginx` (image `nginx`, `containerPort` `80`) that\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• is checked for `liveness` at `/healthz` on port `80`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• only receives traffic while / on port `80` succeeds (`readiness`)\n&nbsp;&nbsp;(`nginx` has no `/healthz`, so this pod will restart — the PDF question\n&nbsp;&nbsp;&nbsp;doesn't care; in real life pick an endpoint that exists.)\n\nSource: Part 1 Q36 Q43 · trainer task d06",
+      "concepts": [
+        "probes",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/drills/d06/explain.txt contains 'httpGet'",
+          "verificationScriptFile": "q6_s1_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "pod/nginx exists in namespace drill-probe",
+          "verificationScriptFile": "q6_s2_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "containerPort = '80'",
+          "verificationScriptFile": "q6_s3_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "liveness path = '/healthz'",
+          "verificationScriptFile": "q6_s4_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "liveness port = '80'",
+          "verificationScriptFile": "q6_s5_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "readiness path = '/'",
+          "verificationScriptFile": "q6_s6_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "readiness port = '80'",
+          "verificationScriptFile": "q6_s7_d06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "namespace": "drill-svc",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-svc`:\n&nbsp;&nbsp;1. create pod `nginx`, image `nginx:1.17.4`, port `80`, AND a `ClusterIP`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;service `nginx` for it (one command)\n&nbsp;&nbsp;2. write the pod's IP address only &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d07/ip.txt`\n&nbsp;&nbsp;3. write the pod's image, read with jsonpath\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(no describe) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d07/image.txt`\n&nbsp;&nbsp;4. replace the service with a `NodePort` service `nginx` on port `80`\n&nbsp;&nbsp;5. from a temporary busybox pod (deleted when done) fetch\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`http://nginx` and save the page &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d07/index.html`\n\nSource: Part 1 Q38 Q39 Q40 Q42 Q61 Q62 Q78 Q79 Q80 Q81 · trainer task d07",
+      "concepts": [
+        "services",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/nginx exists in namespace drill-svc",
+          "verificationScriptFile": "q7_s1_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image = 'nginx:1.17.4'",
+          "verificationScriptFile": "q7_s2_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "ip.txt holds the Pod IP",
+          "verificationScriptFile": "q7_s3_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image.txt = 'nginx:1.17.4'",
+          "verificationScriptFile": "q7_s4_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "svc/nginx exists in namespace drill-svc",
+          "verificationScriptFile": "q7_s5_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "service type = 'NodePort'",
+          "verificationScriptFile": "q7_s6_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "service port = '80'",
+          "verificationScriptFile": "q7_s7_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "/opt/drills/d07/index.html contains 'Welcome to nginx'",
+          "verificationScriptFile": "q7_s8_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "no temporary pod left",
+          "verificationScriptFile": "q7_s9_d07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "namespace": "drill-netpol",
+      "machineHostname": "ckad9999",
+      "question": "Create NetworkPolicy `default-deny` in namespace `drill-netpol` that denies all ingress traffic to every pod.\n\nSource: Part 1 Q41 · trainer task d08",
+      "concepts": [
+        "networking",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "netpol/default-deny exists in namespace drill-netpol",
+          "verificationScriptFile": "q8_s1_d08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "podSelector (all pods) = '{}'",
+          "verificationScriptFile": "q8_s2_d08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "policyTypes contains 'Ingress'",
+          "verificationScriptFile": "q8_s3_d08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "namespace": "drill-pv",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. create a `hostPath` PersistentVolume `drill-pv-volume` (the PDF calls it\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`task-pv-volume`, renamed here so it doesn't clash with `q18`):\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`10Gi`, `ReadWriteOnce`, `storageClassName` `manual`, path `/mnt/data`\n&nbsp;&nbsp;2. create PersistentVolumeClaim `task-pv-claim` in namespace `drill-pv`,\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at least `3Gi`, `ReadWriteOnce`, that binds to it (status `Bound`)\n&nbsp;&nbsp;3. list the persistent volumes of the cluster -&gt; `/opt/drills/d09/pv.txt`\n&nbsp;&nbsp;(the PDF's Q49 then deletes both: PVC first, then PV — the trainer does\n&nbsp;&nbsp;&nbsp;that for you when you leave this task)\n\nSource: Part 1 Q31 Q32 Q48 Q49 · trainer task d09",
+      "concepts": [
+        "storage",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pv/drill-pv-volume exists",
+          "verificationScriptFile": "q9_s1_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "PV capacity = '10Gi'",
+          "verificationScriptFile": "q9_s2_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "PV storageClassName = 'manual'",
+          "verificationScriptFile": "q9_s3_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "PV hostPath = '/mnt/data'",
+          "verificationScriptFile": "q9_s4_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "pvc/task-pv-claim exists in namespace drill-pv",
+          "verificationScriptFile": "q9_s5_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "PVC phase = 'Bound'",
+          "verificationScriptFile": "q9_s6_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "PVC volume = 'drill-pv-volume'",
+          "verificationScriptFile": "q9_s7_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "/opt/drills/d09/pv.txt contains 'drill-pv-volume'",
+          "verificationScriptFile": "q9_s8_d09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "namespace": "drill-jobs",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-jobs`:\n&nbsp;&nbsp;1. write the YAML of a job `hello-job` (image `busybox`, command\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo `Hello I am from job`) to `/opt/drills/d10/hello-job.yaml`, edit it so the job\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;runs `10` times ONE BY ONE, then create it from that file\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the PDF's answer sets parallelism: `10` — that runs them all at once;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`one by one` is completions: `10`)\n&nbsp;&nbsp;2. save the logs of one of its pods &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d10/job.log`\n&nbsp;&nbsp;3. create CronJob `date-job` (image `busybox`) that runs every minute:\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date; echo Hello from the Kubernetes cluster`\n&nbsp;&nbsp;4. write the CronJob's YAML &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d10/date-job.yaml`\n\nSource: Part 1 Q50 Q51 Q69 Q76 Q77 Q88 Q95 · trainer task d10",
+      "concepts": [
+        "jobs",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/drills/d10/hello-job.yaml contains 'kind: Job'",
+          "verificationScriptFile": "q10_s1_d10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "job/hello-job exists in namespace drill-jobs (+3 more)",
+          "verificationScriptFile": "q10_s2_d10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "/opt/drills/d10/job.log contains 'Hello I am from job'",
+          "verificationScriptFile": "q10_s3_d10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "cronjob/date-job exists in namespace drill-jobs (+2 more)",
+          "verificationScriptFile": "q10_s4_d10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/drills/d10/date-job.yaml contains 'kind: CronJob'",
+          "verificationScriptFile": "q10_s5_d10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "namespace": "drill-deploy",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `webapp` (namespace `drill-deploy`) runs `nginx:1.17.1` with `5` replicas.\n&nbsp;&nbsp;1. show it with its labels &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d11/webapp-labels.txt`\n&nbsp;&nbsp;2. update the image to `nginx:1.16.1`\n&nbsp;&nbsp;3. save the rollout history &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d11/history.txt`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and the details of revision `2` &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d11/revision2.txt`\n&nbsp;&nbsp;4. pause the rollout, then resume it\n&nbsp;&nbsp;5. autoscale it: min `5`, max `10` replicas, target CPU `80%`\n\nSource: Part 1 Q52 Q53 Q67 Q68 Q86 Q87 Q96 · trainer task d11",
+      "concepts": [
+        "deployments",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/webapp exists in namespace drill-deploy",
+          "verificationScriptFile": "q11_s1_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/drills/d11/webapp-labels.txt contains 'app=webapp'",
+          "verificationScriptFile": "q11_s2_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "image = 'nginx:1.16.1'",
+          "verificationScriptFile": "q11_s3_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/opt/drills/d11/history.txt contains 'REVISION'",
+          "verificationScriptFile": "q11_s4_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/drills/d11/revision2.txt contains 'nginx:1.16.1'",
+          "verificationScriptFile": "q11_s5_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "rollout is not paused",
+          "verificationScriptFile": "q11_s6_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "hpa/webapp exists in namespace drill-deploy (+3 more)",
+          "verificationScriptFile": "q11_s7_d11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "namespace": "drill-vol",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-vol`:\n&nbsp;&nbsp;1. create pod `redis-storage` (image `redis`) with a volume that lasts for\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the lifetime of the pod, mounted at `/data/redis`\n&nbsp;&nbsp;2. exec into it and create `/data/redis/file.txt` with the text\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This is called the file\n&nbsp;&nbsp;3. (no check) delete the pod and create it again from the same YAML —\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the file is gone. Why?\n\nSource: Part 1 Q70 Q89 Q94 · trainer task d12",
+      "concepts": [
+        "storage",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/redis-storage exists in namespace drill-vol",
+          "verificationScriptFile": "q12_s1_d12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "emptyDir volume is set",
+          "verificationScriptFile": "q12_s2_d12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "mountPath contains '/data/redis'",
+          "verificationScriptFile": "q12_s3_d12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "/data/redis/file.txt = 'This is called the file'",
+          "verificationScriptFile": "q12_s4_d12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "namespace": "drill-adhoc",
+      "machineHostname": "ckad9999",
+      "question": "Namespace `drill-adhoc`:\n&nbsp;&nbsp;1. pod `busybox` (image `busybox`, never restarted) running\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`echo I am from busybox pod; sleep 3600`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;save its logs &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&gt; `/opt/drills/d13/busybox-logs.txt`\n&nbsp;&nbsp;2. pod `hello` (image `alpine`) running\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`while true; do echo 'Hi I am from Alpine'; sleep 5; done`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and follow its logs once (Ctrl-C to stop)\n&nbsp;&nbsp;3. generate the YAML of pod `nginx` (image `nginx`, port `80`, label\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`app=my-nginx`, never restarted) into `/opt/drills/d13/nginx.yaml`, create it from\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the file\n&nbsp;&nbsp;4. run a `busybox` pod that echoes `How are you` and is deleted right\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;after it finishes; save the echo &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -&gt; `/opt/drills/d13/how.txt`\n\nSource: Part 1 Q37 Q56 Q57 Q58 Q73 Q74 Q75 · trainer task d13",
+      "concepts": [
+        "pods",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/busybox exists in namespace drill-adhoc (+2 more)",
+          "verificationScriptFile": "q13_s1_d13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "pod/hello exists in namespace drill-adhoc (+2 more)",
+          "verificationScriptFile": "q13_s2_d13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "/opt/drills/d13/nginx.yaml contains 'app: my-nginx'",
+          "verificationScriptFile": "q13_s3_d13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "pod/nginx exists in namespace drill-adhoc (+2 more)",
+          "verificationScriptFile": "q13_s4_d13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/drills/d13/how.txt contains 'How are you'",
+          "verificationScriptFile": "q13_s5_d13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "no leftover temporary pod",
+          "verificationScriptFile": "q13_s6_d13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "(needs `metrics-server`; metrics appear `~1` minute after a pod starts)\n&nbsp;&nbsp;1. `CPU/memory` of each container of pod `busybox` in `drill-metrics`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; `/opt/drills/d14/file.log`\n&nbsp;&nbsp;2. all events of the cluster sorted by creation timestamp\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; `/opt/drills/d14/events.log`\n&nbsp;&nbsp;3. the `3` pods (all namespaces) with the highest CPU usage, no header\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; `/opt/drills/d14/cpu-usage.txt`\n\nSource: Part 1 Q54 Q92 Q93 · trainer task d14",
+      "concepts": [
+        "observability",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/drills/d14/file.log contains 'busybox2'",
+          "verificationScriptFile": "q14_s1_d14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/drills/d14/events.log exists and is not empty",
+          "verificationScriptFile": "q14_s2_d14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "cpu-usage.txt has 3 lines",
+          "verificationScriptFile": "q14_s3_d14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "namespace": "drill-node",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;1. label node `ckad-exam-worker` with `nodeName=nginxnode`\n&nbsp;&nbsp;2. create pod `nginx` (image `nginx`) in namespace `drill-node` that is only\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scheduled on nodes labelled `nodeName=nginxnode`\n&nbsp;&nbsp;3. write the `Node-Selectors` line of the pod's description\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; `/opt/drills/d15/node-selector.txt`\n(the label is removed again when you leave this task)\n\nSource: Part 1 Q66 Q85 · trainer task d15",
+      "concepts": [
+        "scheduling",
+        "drills"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "node ckad-exam-worker label nodeName = 'nginxnode'",
+          "verificationScriptFile": "q15_s1_d15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "pod/nginx exists in namespace drill-node",
+          "verificationScriptFile": "q15_s2_d15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "nodeSelector = 'nginxnode'",
+          "verificationScriptFile": "q15_s3_d15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "Pod nginx runs on the labelled node",
+          "verificationScriptFile": "q15_s4_d15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/drills/d15/node-selector.txt contains 'nginxnode'",
+          "verificationScriptFile": "q15_s5_d15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    }
+  ]
+}

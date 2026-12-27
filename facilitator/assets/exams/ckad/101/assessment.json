@@ -1,0 +1,761 @@
+{
+  "questions": [
+    {
+      "id": "1",
+      "namespace": "web",
+      "machineHostname": "ckad9999",
+      "question": "Context: a `web` application needs a specific redis version as a `cache`.\n\nCreate a pod and leave it running:\n&nbsp;&nbsp;• namespace: `web` (already exists)\n&nbsp;&nbsp;• name: &nbsp; &nbsp; &nbsp;`cache`\n&nbsp;&nbsp;• image: &nbsp; &nbsp; `lfccncf/redis` with tag `3.2` &nbsp; (`redis:3.2` accepted)\n&nbsp;&nbsp;• expose port `6379`\n\nSource: Part 1 Q1 / Part 2 Q1 · trainer task q01",
+      "concepts": [
+        "pods",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/cache exists in namespace web",
+          "verificationScriptFile": "q1_s1_q01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image contains 'redis:3.2'",
+          "verificationScriptFile": "q1_s2_q01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "containerPort = '6379'",
+          "verificationScriptFile": "q1_s3_q01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "pod/cache is Running",
+          "verificationScriptFile": "q1_s4_q01.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Create a secret and consume it in a pod through an environment variable.\n&nbsp;&nbsp;• secret `another-secret` (namespace `default`) with `key1=value4`\n&nbsp;&nbsp;• pod `nginx-secret`, image `nginx`\n&nbsp;&nbsp;• env var `COOL_VARIABLE` = value of key `key1` of that secret\n\nSource: Part 1 Q2 / Part 2 Q2 · trainer task q02",
+      "concepts": [
+        "config",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "secret/another-secret exists in namespace default",
+          "verificationScriptFile": "q2_s1_q02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "secret key1 = 'value4'",
+          "verificationScriptFile": "q2_s2_q02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "pod/nginx-secret exists in namespace default",
+          "verificationScriptFile": "q2_s3_q02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image contains 'nginx'",
+          "verificationScriptFile": "q2_s4_q02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "COOL_VARIABLE secretKeyRef.name = 'another-secret'",
+          "verificationScriptFile": "q2_s5_q02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "COOL_VARIABLE secretKeyRef.key = 'key1'",
+          "verificationScriptFile": "q2_s6_q02.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "namespace": "pod-resources",
+      "machineHostname": "ckad9999",
+      "question": "Create a pod that requests CPU and memory so it is scheduled on a node with\nthose resources available:\n&nbsp;&nbsp;• name: &nbsp; &nbsp; &nbsp;`nginx-resources`\n&nbsp;&nbsp;• namespace: `pod-resources` (already exists)\n&nbsp;&nbsp;• image: &nbsp; &nbsp; `nginx`\n&nbsp;&nbsp;• requests: &nbsp;at least `200m` CPU and `1Gi` memory\n\nSource: Part 1 Q3 / Part 2 Q3 · trainer task q03",
+      "concepts": [
+        "pods",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/nginx-resources exists in namespace pod-resources",
+          "verificationScriptFile": "q3_s1_q03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image contains 'nginx'",
+          "verificationScriptFile": "q3_s2_q03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "requests.cpu = '200m'",
+          "verificationScriptFile": "q3_s3_q03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "requests.memory = '1Gi'",
+          "verificationScriptFile": "q3_s4_q03.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Create a ConfigMap and consume it in a pod through a volume mount:\n&nbsp;&nbsp;• ConfigMap `another-config` with `key4=value3`\n&nbsp;&nbsp;• pod `nginx-configmap`, single container, image `nginx`\n&nbsp;&nbsp;• mount the ConfigMap under the directory `/also/a/path`\n\nSource: Part 1 Q4 / Part 2 Q4 · trainer task q04",
+      "concepts": [
+        "config",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "cm/another-config exists in namespace default",
+          "verificationScriptFile": "q4_s1_q04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "cm key4 = 'value3'",
+          "verificationScriptFile": "q4_s2_q04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "pod/nginx-configmap exists in namespace default",
+          "verificationScriptFile": "q4_s3_q04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "volume configMap contains 'another-config'",
+          "verificationScriptFile": "q4_s4_q04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "mountPath contains '/also/a/path'",
+          "verificationScriptFile": "q4_s5_q04.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "namespace": "production",
+      "machineHostname": "ckad9999",
+      "question": "Your application's namespace requires a specific service account.\n\nUpdate deployment `app-a` in namespace `production` to run as the\n`restrictedservice` service account (it already exists).\n\nSource: Part 1 Q5 / Part 2 Q5 · trainer task q05",
+      "concepts": [
+        "rbac",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/app-a exists in namespace production",
+          "verificationScriptFile": "q5_s1_q05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "serviceAccountName = 'restrictedservice'",
+          "verificationScriptFile": "q5_s2_q05.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "A pod is running but not responding. Kubernetes must restart the pod when\n`/healthz` returns HTTP `500`, and the service `probe-pod` must never send\ntraffic to the pod while it is failing.\n\n&nbsp;&nbsp;• `/started` returns `200` when the app can accept traffic (`500` = still\n&nbsp;&nbsp;&nbsp;&nbsp;initialising)\n&nbsp;&nbsp;• `/healthz` returns `200` while the app works (`500` = no longer responsive)\n&nbsp;&nbsp;• configure the running pod `probe-pod` (namespace `default`) to use these\n&nbsp;&nbsp;&nbsp;&nbsp;endpoints; the probes use port `8080`\n\nSource: Part 1 Q6 / Part 2 Q6 · trainer task q06",
+      "concepts": [
+        "probes",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/probe-pod exists in namespace default",
+          "verificationScriptFile": "q6_s1_q06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "readinessProbe path = '/started'",
+          "verificationScriptFile": "q6_s2_q06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "readinessProbe port = '8080'",
+          "verificationScriptFile": "q6_s3_q06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "livenessProbe path = '/healthz'",
+          "verificationScriptFile": "q6_s4_q06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "livenessProbe port = '8080'",
+          "verificationScriptFile": "q6_s5_q06.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "You sometimes need to save a pod's logs to a file for analysis.\n&nbsp;&nbsp;• deploy the `counter` pod using the spec file\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDOB00201/counter.yaml`\n&nbsp;&nbsp;• store all currently available logs of the running pod in\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDOB00201/log_Output.txt` &nbsp;(already created)\n\nSource: Part 1 Q7 / Part 2 Q7 · trainer task q07",
+      "concepts": [
+        "observability",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/counter exists in namespace default",
+          "verificationScriptFile": "q7_s1_q07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "/opt/KDOB00201/log_Output.txt contains 'ckad-log'",
+          "verificationScriptFile": "q7_s2_q07.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "From the pods running in namespace `cpu-stress`, write the NAME ONLY of the\npod consuming the most CPU to\n&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDOB00301/pod.txt` &nbsp; (already created)\n\nSource: Part 1 Q8 / Part 2 Q8 · trainer task q08",
+      "concepts": [
+        "observability",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod.txt = 'max-load-98b9se'",
+          "verificationScriptFile": "q8_s1_q08.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "&nbsp;&nbsp;• create a YAML pod manifest `/opt/KDPD00101/pod1.yml` for\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- pod name &nbsp; &nbsp; &nbsp; `app1`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- container name `app1cont`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- image &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;`lfccncf/arg-output`\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- command line arguments: `-lines` `56` `-F` &nbsp; (args, not command)\n&nbsp;&nbsp;• create the pod with kubectl using that file\n&nbsp;&nbsp;• when the pod is running, write summary data about the pod in JSON\n&nbsp;&nbsp;&nbsp;&nbsp;format to `/opt/KDPD00101/out1.json`\n&nbsp;&nbsp;All files already exist (empty).\n\nSource: Part 1 Q9 / Part 2 Q9 · trainer task q09",
+      "concepts": [
+        "pods",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/KDPD00101/pod1.yml contains 'app1cont'",
+          "verificationScriptFile": "q9_s1_q09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "pod/app1 exists in namespace default",
+          "verificationScriptFile": "q9_s2_q09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "container name = 'app1cont'",
+          "verificationScriptFile": "q9_s3_q09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "args = '-lines 56 -F'",
+          "verificationScriptFile": "q9_s4_q09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "/opt/KDPD00101/out1.json contains '\"name\": \"app1\"'",
+          "verificationScriptFile": "q9_s5_q09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "out1.json is JSON pod output",
+          "verificationScriptFile": "q9_s6_q09.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "namespace": "kdpd00201",
+      "machineHostname": "ckad9999",
+      "question": "Create a deployment for running nginx:\n&nbsp;&nbsp;• namespace `kdpd00201` (already exists)\n&nbsp;&nbsp;• name `frontend`, `4` replicas\n&nbsp;&nbsp;• image `lfccncf/nginx:1.13.7` &nbsp; (`nginx:1.13.7` accepted)\n&nbsp;&nbsp;• env variable `NGINX_PORT=8080` and expose that port on the container\n\nSource: Part 1 Q10 / Part 2 Q10 · trainer task q10",
+      "concepts": [
+        "deployments",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/frontend exists in namespace kdpd00201",
+          "verificationScriptFile": "q10_s1_q10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '4'",
+          "verificationScriptFile": "q10_s2_q10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "image contains 'nginx:1.13.7'",
+          "verificationScriptFile": "q10_s3_q10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "env NGINX_PORT = '8080'",
+          "verificationScriptFile": "q10_s4_q10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "containerPort = '8080'",
+          "verificationScriptFile": "q10_s5_q10.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "namespace": "kdpd00202",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `app` in namespace `kdpd00202` runs `lfccncf/nginx:1.12` (here `nginx:1.12`):\n&nbsp;&nbsp;1. set its rolling update strategy to `maxSurge` `5%` and `maxUnavailable` `2%`\n&nbsp;&nbsp;2. perform a rolling update changing the image version to `1.13`\n&nbsp;&nbsp;3. roll the `app` deployment back to the previous version\n(The PDF's Part `1` text says `web1` in step `2` — a typo, it's `app`.)\n\nSource: Part 1 Q11 / Part 2 Q11 · trainer task q11",
+      "concepts": [
+        "deployments",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/app exists in namespace kdpd00202",
+          "verificationScriptFile": "q11_s1_q11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "maxSurge = '5%'",
+          "verificationScriptFile": "q11_s2_q11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "maxUnavailable = '2%'",
+          "verificationScriptFile": "q11_s3_q11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image after rollback contains '1.12'",
+          "verificationScriptFile": "q11_s4_q11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "revision (update + rollback happened)",
+          "verificationScriptFile": "q11_s5_q11.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "namespace": "kdsn00101",
+      "machineHostname": "ckad9999",
+      "question": "Deployment `kdsn00101-deployment` runs in namespace `kdsn00101`. Edit it to:\n&nbsp;&nbsp;• add the label `func=webFrontEnd` to the pod template metadata\n&nbsp;&nbsp;• have `4` replicas\nThen create a service in namespace `kdsn00101` that:\n&nbsp;&nbsp;• exposes the service on TCP port `8080`\n&nbsp;&nbsp;• is mapped to the pods defined by `kdsn00101-deployment`\n&nbsp;&nbsp;• is of type `NodePort` and is named `cherry`\n\nSource: Part 1 Q12 / Part 2 Q12 · trainer task q12",
+      "concepts": [
+        "services",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/kdsn00101-deployment exists in namespace kdsn00101",
+          "verificationScriptFile": "q12_s1_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "replicas = '4'",
+          "verificationScriptFile": "q12_s2_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "template label func = 'webFrontEnd'",
+          "verificationScriptFile": "q12_s3_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "svc/cherry exists in namespace kdsn00101",
+          "verificationScriptFile": "q12_s4_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "service type = 'NodePort'",
+          "verificationScriptFile": "q12_s5_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "service port = '8080'",
+          "verificationScriptFile": "q12_s6_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "Service cherry selects the Pods of kdsn00101-deployment",
+          "verificationScriptFile": "q12_s7_q12.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "A container in the `poller` pod is hard-coded to connect to the `nginxsvc`\nservice on port `90`. That port changes to `5050`, so add an ambassador\ncontainer to the `poller` pod that adapts the connection.\n\n&nbsp;&nbsp;• update the `nginxsvc` service to serve on port `5050`\n&nbsp;&nbsp;• add an HAProxy container named `haproxy` bound to port `90` to the `poller`\n&nbsp;&nbsp;&nbsp;&nbsp;pod and deploy the enhanced pod. Use image `haproxy` and inject\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDMC00101/haproxy.cfg`\n&nbsp;&nbsp;&nbsp;&nbsp;with a ConfigMap named `haproxy-config`, mounted so the file is at\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/usr/local/etc/haproxy/haproxy.cfg`\n&nbsp;&nbsp;• update the args of the `poller` container to connect to `localhost`\n&nbsp;&nbsp;&nbsp;&nbsp;instead of `nginxsvc`. Do NOT change the port (`90`) in `poller`'s args.\n&nbsp;&nbsp;• the spec file of the original `poller` pod:\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDMC00101/poller.yaml`\n\nSource: Part 1 Q13 / Part 2 Q13 · trainer task q13",
+      "concepts": [
+        "multi-container",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "svc/nginxsvc exists in namespace default",
+          "verificationScriptFile": "q13_s1_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "nginxsvc ports contains ' 5050 '",
+          "verificationScriptFile": "q13_s2_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "cm/haproxy-config exists in namespace default",
+          "verificationScriptFile": "q13_s3_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "haproxy-config data contains 'haproxy.cfg'",
+          "verificationScriptFile": "q13_s4_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "pod/poller exists in namespace default",
+          "verificationScriptFile": "q13_s5_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "poller args contains 'localhost:90'",
+          "verificationScriptFile": "q13_s6_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "haproxy image contains 'haproxy'",
+          "verificationScriptFile": "q13_s7_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "8",
+          "description": "haproxy containerPort = '90'",
+          "verificationScriptFile": "q13_s8_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "9",
+          "description": "haproxy mountPath contains '/usr/local/etc/haproxy'",
+          "verificationScriptFile": "q13_s9_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "10",
+          "description": "volume from configMap contains 'haproxy-config'",
+          "verificationScriptFile": "q13_s10_q13.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "namespace": "default",
+      "machineHostname": "ckad9999",
+      "question": "Developers need pods that start at a fixed time and run to completion once\neach time they start.\n&nbsp;&nbsp;• create the manifest `/opt/KDPD00301/periodic.yaml` that runs the shell\n&nbsp;&nbsp;&nbsp;&nbsp;command `date` in a single `busybox` container\n&nbsp;&nbsp;• it runs every minute and must complete within `22` seconds or be\n&nbsp;&nbsp;&nbsp;&nbsp;terminated by Kubernetes\n&nbsp;&nbsp;• CronJob name and container name: `hello`\n&nbsp;&nbsp;• create the resource and verify the job runs successfully at least once\n\nSource: Part 1 Q14 / Part 2 Q14 · trainer task q14",
+      "concepts": [
+        "jobs",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "/opt/KDPD00301/periodic.yaml contains 'kind: CronJob'",
+          "verificationScriptFile": "q14_s1_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "cronjob/hello exists in namespace default",
+          "verificationScriptFile": "q14_s2_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "container name = 'hello'",
+          "verificationScriptFile": "q14_s3_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "image contains 'busybox'",
+          "verificationScriptFile": "q14_s4_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "5",
+          "description": "command contains 'date'",
+          "verificationScriptFile": "q14_s5_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "6",
+          "description": "jobTemplate.spec.activeDeadlineSeconds = 22",
+          "verificationScriptFile": "q14_s6_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "7",
+          "description": "a 'hello' job has completed",
+          "verificationScriptFile": "q14_s7_q14.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "namespace": "app-broken",
+      "machineHostname": "ckad9999",
+      "question": "A deployment somewhere on the cluster is failing because an incorrect image\nis specified. Locate the deployment and fix the problem\n(use a valid `nginx` image, e.g. `nginx:1.25` — the PDF's answer used `nginx:1.17.4`).\n\nSource: Part 1 Q15 / Part 2 Q15 · trainer task q15",
+      "concepts": [
+        "troubleshooting",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "deploy/hello-deploy exists in namespace app-broken",
+          "verificationScriptFile": "q15_s1_q15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "image changed to ",
+          "verificationScriptFile": "q15_s2_q15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "hello-deploy ready /",
+          "verificationScriptFile": "q15_s3_q15.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "namespace": "kdsn00201",
+      "machineHostname": "ckad9999",
+      "question": "You rolled out a new pod and need to allow it to communicate with the `web`\nand `storage` pods but nothing else.\n\nGiven the running pod `kdsn00201-newpod` (namespace `kdsn00201`), edit it to\nuse the network policies that allow it to send and receive traffic only to\nand from the web and storage pods.\n&nbsp;&nbsp;• all required NetworkPolicy resources already exist\n&nbsp;&nbsp;• do NOT create, modify or delete any network policy\n\nSource: Part 1 Q16 / Part 2 Q16 · trainer task q16",
+      "concepts": [
+        "networking",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "pod/kdsn00201-newpod exists in namespace kdsn00201",
+          "verificationScriptFile": "q16_s1_q16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "label web-access = 'true'",
+          "verificationScriptFile": "q16_s2_q16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "label storage-access = 'true'",
+          "verificationScriptFile": "q16_s3_q16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "4",
+          "description": "network policies untouched (count) = '3'",
+          "verificationScriptFile": "q16_s4_q16.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "namespace": "alan",
+      "machineHostname": "ckad9999",
+      "question": "A user reports an application is unreachable due to a failing `livenessProbe`.\nIt runs in one of the namespaces `qa`, `test`, `production`, `alan`.\n&nbsp;&nbsp;• find the broken pod and write its namespace and name to\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDOB00401/broken.txt` &nbsp; in the format &lt;namespace&gt;/&lt;pod&gt;\n&nbsp;&nbsp;• store the associated error events in\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`/opt/KDOB00401/error.txt` &nbsp; &nbsp;(use the `-o` wide output specifier)\n&nbsp;&nbsp;• fix the issue (the app serves its health page on `/`)\n\nSource: Part 1 Q17 / Part 2 Q17 · trainer task q17",
+      "concepts": [
+        "troubleshooting",
+        "pdf"
+      ],
+      "verification": [
+        {
+          "id": "1",
+          "description": "broken.txt = alan/<pod> of deployment nginx",
+          "verificationScriptFile": "q17_s1_q17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "2",
+          "description": "error.txt contains the liveness probe events",
+          "verificationScriptFile": "q17_s2_q17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        },
+        {
+          "id": "3",
+          "description": "fixed livenessProbe path = '/'",
+          "verificationScriptFile": "q17_s3_q17.sh",
+          "expectedOutput": "0",
+          "weightage": 1
+        }
+      ]
+    }
+  ]
+}
